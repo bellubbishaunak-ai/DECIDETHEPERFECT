@@ -1,0 +1,14 @@
+{
+  "primitive": "Noul",
+  "model": "rlcd-noul-gate",
+  "type": "boolean_predicate",
+  "predicate": "is_policy_compliant_and_pii_safe",
+  "outcomes": [
+    "true (allow)",
+    "false (block)"
+  ],
+  "abstainZone": [
+    0.5,
+    0.92
+  ]
+}

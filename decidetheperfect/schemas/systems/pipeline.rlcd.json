@@ -1,0 +1,27 @@
+{
+  "pipeline": "support_triage_v1",
+  "stages": [
+    {
+      "order": 1,
+      "node": "safety_guard",
+      "primitive": "Noul",
+      "model": "rlcd-guard-v2",
+      "threshold": 0.92
+    },
+    {
+      "order": 2,
+      "node": "route_ticket",
+      "primitive": "Choice",
+      "model": "rlcd-choice-mini",
+      "threshold": 0.9
+    },
+    {
+      "order": 3,
+      "node": "severity_band",
+      "primitive": "Score",
+      "model": "rlcd-score-pro",
+      "threshold": 0.85
+    }
+  ],
+  "cascadeTarget": "rlcd-cascade-router"
+}

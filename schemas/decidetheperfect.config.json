@@ -1,0 +1,17 @@
+{
+  "$schema": "https://decidetheperfect.dev/schemas/runtime-v1.json",
+  "suite": "DecidethePerfect",
+  "author": "Shaunak Bellubbi",
+  "architecture": "RLCD System-One",
+  "defaultModel": "rlcd-jev-7b",
+  "calibration": {
+    "targetECE": 0.014,
+    "defaultThreshold": 0.92,
+    "system2Fallback": "heavy-reasoning-escalation"
+  },
+  "primitives": [
+    "Choice",
+    "Score",
+    "Noul"
+  ]
+}

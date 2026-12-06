@@ -1,0 +1,13 @@
+{
+  "primitive": "Choice",
+  "model": "rlcd-jev-7b",
+  "type": "enum",
+  "variants": [
+    "auto_refund",
+    "request_receipt",
+    "escalate_tier_2",
+    "deny_out_of_window"
+  ],
+  "logitMask": "strict_single_pass",
+  "abstainBelow": 0.92
+}

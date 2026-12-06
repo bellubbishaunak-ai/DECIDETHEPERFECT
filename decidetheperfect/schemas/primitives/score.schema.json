@@ -1,0 +1,21 @@
+{
+  "primitive": "Score",
+  "model": "rlcd-score-pro",
+  "type": "ordinal_scale",
+  "scale": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "labels": [
+    "1 — P4 Info",
+    "2 — P3 Minor",
+    "3 — P2 Degraded",
+    "4 — P1 Major",
+    "5 — P0 Critical"
+  ],
+  "monotonicConstraint": true,
+  "brierCalibrated": true
+}

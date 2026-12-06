@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" shape-rendering="crispEdges">
+  <rect x="0" y="0" width="1200" height="430" fill="#F3ACF0"/>
+  <rect x="16" y="16" width="1168" height="398" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+  <text x="36" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0A0A0A">(MECHANISM · RLCD SYSTEM-ONE SINGLE-PASS ARCHITECTURE)</text>
+
+  <!-- Stage 01 -->
+  <rect x="36" y="74" width="320" height="170" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2"/>
+  <rect x="36" y="74" width="320" height="34" fill="#0A0A0A"/>
+  <text x="48" y="96" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#F3ACF0">01 · STATE &amp; LOGIT MASK (0-18 MS)</text>
+  <text x="50" y="134" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#0A0A0A">Zero-Copy Payload + Type Schema</text>
+  <text x="50" y="158" font-family="ui-monospace, monospace" font-size="12" fill="#0A0A0A">- Compiles TS unions / Zod schemas</text>
+  <text x="50" y="178" font-family="ui-monospace, monospace" font-size="12" fill="#0A0A0A">- Masks illegal vocabulary logits</text>
+  <text x="50" y="198" font-family="ui-monospace, monospace" font-size="12" fill="#0A0A0A">- 0% JSON drift / 0 regex retries</text>
+  <rect x="50" y="212" width="140" height="20" fill="#D873B3"/>
+  <text x="58" y="226" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0A0A0A">payload.json -> mask</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="356" y1="159" x2="412" y2="159" stroke="#0A0A0A" stroke-width="3"/>
+  <rect x="404" y="152" width="10" height="14" fill="#0A0A0A"/>
+
+  <!-- Stage 02 -->
+  <rect x="414" y="74" width="352" height="170" fill="#2370E8" stroke="#0A0A0A" stroke-width="2"/>
+  <rect x="414" y="74" width="352" height="34" fill="#0A0A0A"/>
+  <text x="426" y="96" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#F3ACF0">02 · SINGLE-PASS RLCD CORE (18-75 MS)</text>
+  <text x="428" y="134" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Non-Autoregressive Forward Pass</text>
+  <text x="428" y="158" font-family="ui-monospace, monospace" font-size="12" fill="#FFFFFF">- Single logit projection (no prose loop)</text>
+  <text x="428" y="178" font-family="ui-monospace, monospace" font-size="12" fill="#FFFFFF">- Brier &amp; Log-Loss RL post-training</text>
+  <text x="428" y="198" font-family="ui-monospace, monospace" font-size="12" fill="#FFFFFF">- Empirical truth: ECE &lt;= 0.014</text>
+  <rect x="428" y="212" width="220" height="20" fill="#F3ACF0"/>
+  <text x="436" y="226" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0A0A0A">P(y_i | x) calibrated softmax</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="766" y1="159" x2="822" y2="159" stroke="#0A0A0A" stroke-width="3"/>
+  <rect x="814" y="152" width="10" height="14" fill="#0A0A0A"/>
+
+  <!-- Stage 03 -->
+  <rect x="824" y="74" width="340" height="170" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2"/>
+  <rect x="824" y="74" width="340" height="34" fill="#0A0A0A"/>
+  <text x="836" y="96" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#F3ACF0">03 · THRESHOLD GATE (75-120 MS)</text>
+  <text x="838" y="134" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#0A0A0A">Confidence Check: max(P) >= tau</text>
+  <text x="838" y="158" font-family="ui-monospace, monospace" font-size="12" fill="#0A0A0A">- Default threshold tau = 0.92</text>
+  <text x="838" y="178" font-family="ui-monospace, monospace" font-size="12" fill="#0A0A0A">- Checks Noul abstain band</text>
+  <text x="838" y="198" font-family="ui-monospace, monospace" font-size="12" fill="#0A0A0A">- Logs immutable provenance tuple</text>
+  <rect x="838" y="212" width="160" height="20" fill="#A98BF7"/>
+  <text x="846" y="226" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0A0A0A">cascade decision router</text>
+
+  <!-- Outcome Branches -->
+  <line x1="994" y1="244" x2="994" y2="274" stroke="#0A0A0A" stroke-width="2"/>
+  <line x1="300" y1="274" x2="994" y2="274" stroke="#0A0A0A" stroke-width="2"/>
+  <line x1="300" y1="274" x2="300" y2="296" stroke="#0A0A0A" stroke-width="2"/>
+  <line x1="890" y1="274" x2="890" y2="296" stroke="#0A0A0A" stroke-width="2"/>
+
+  <!-- System-1 Execute -->
+  <rect x="36" y="296" width="540" height="96" fill="#22C98A" stroke="#0A0A0A" stroke-width="2"/>
+  <text x="54" y="326" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0A0A0A">BRANCH A · max(P) >= 0.92 (~84% OF TRAFFIC)</text>
+  <text x="54" y="352" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0A0A0A">SYSTEM-1 EXECUTED DETERMINISTICALLY</text>
+  <text x="54" y="376" font-family="ui-monospace, monospace" font-size="12" fill="#0A0A0A">Returns typed Choice / Score / Noul JSON in 18-98 ms (6.4x lower compute)</text>
+
+  <!-- System-2 Escalate -->
+  <rect x="612" y="296" width="552" height="96" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="2"/>
+  <text x="630" y="326" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#FF5A5A">BRANCH B · max(P) &lt; 0.92 (~16% AMBIGUOUS TAIL)</text>
+  <text x="630" y="352" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">ABSTAIN -&gt; ESCALATE TO SYSTEM-2 REASONER</text>
+  <text x="630" y="376" font-family="ui-monospace, monospace" font-size="12" fill="#F3ACF0">Zero silent guesses: ambiguous inputs route to deep verification</text>
+</svg>
