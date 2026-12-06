@@ -16,14 +16,12 @@
 
 **DecidethePerfect** is a System-One **RLCD** (*Reinforcement Learning for Calibrated Decisions*) decision model suite and interactive architectural showcase inspired by TypeSafe AI's **Jev**. Instead of streaming autoregressive prose and relying on brittle regex or JSON retries, every model evaluates typed states in a **single forward pass** (`18–98 ms P95`), emitting calibrated probabilities (`ECE <= 0.014`) across **`Choice`**, **`Score`**, and **`Noul`** primitives.
 
-> **Live Website**: [DecidethePerfect Web App](https://ais-pre-aza5jpmbe73356dptpnbt5-619792739795.asia-northeast1.run.app)  
+> **Live Website**: [DecidethePerfect Web App](https://decidetheperfect.ai.studio)  
 > **Created by**: **Shaunak Bellubbi** · `bellubbishaunak@gmail.com`
 
 ---
 
 ## Decision Primitives
-
-![DecidethePerfect Four RLCD Primitive Families](assets/primitives-matrix.svg)
 
 DecidethePerfect compiles TypeScript discriminated unions and JSON schemas into strict logit masks across four core families:
 
