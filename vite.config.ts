@@ -24,6 +24,7 @@ const SKIP_DIRS = new Set([
   '.aistudio',
   '.build-outputs',
   'public',
+  'decidetheperfect',
 ]);
 
 function discoverHtmlInputs(
@@ -179,6 +180,10 @@ export default defineConfig({
     include: [],
   },
   server: {
+    port: 3000,
+    host: '0.0.0.0',
+  },
+  preview: {
     port: 3000,
     host: '0.0.0.0',
   },

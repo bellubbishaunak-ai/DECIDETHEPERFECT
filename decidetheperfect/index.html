@@ -427,9 +427,10 @@ button {
 @media (min-width: 1200px) {
   .main-nav {
     display: flex;
-    grid-column: 5 / 11;
+    grid-column: 4 / 11;
     align-items: center;
     gap: var(--s3);
+    flex-wrap: nowrap;
   }
   .header-actions-desktop {
     display: flex;
@@ -2655,6 +2656,499 @@ dialog.raster-dialog::backdrop {
   transition: width 160ms ease;
 }
 
+/* Protein Folding RLCD Swarm */
+.ps-wrap {
+  margin-top: var(--s5);
+}
+
+.ps-shell {
+  grid-column: 1 / -1;
+  border: 2px solid var(--sodium);
+  background-color: #0A0A0A;
+  color: var(--paper);
+}
+
+.ps-protein-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--sodium);
+}
+
+@media (min-width: 768px) {
+  .ps-protein-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .ps-protein-strip {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+
+.ps-prot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 58px;
+  padding: 10px 10px;
+  border-right: 1px solid rgba(243, 172, 240, 0.3);
+  border-bottom: 1px solid rgba(243, 172, 240, 0.3);
+  background-color: #0A0A0A;
+  color: var(--paper);
+  text-align: left;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.ps-prot-btn:hover {
+  background-color: rgba(243, 172, 240, 0.12);
+}
+
+.ps-prot-btn[aria-pressed="true"] {
+  background-color: var(--sodium);
+  color: var(--ink);
+}
+
+.ps-prot-btn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-prot-pdb {
+  opacity: 0.72;
+}
+
+.ps-prot-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.ps-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid rgba(243, 172, 240, 0.45);
+  background-color: #101010;
+}
+
+.ps-toolbar-left,
+.ps-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.ps-ctl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--sodium);
+  color: var(--sodium);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.ps-ctl-btn:hover {
+  background-color: rgba(243, 172, 240, 0.16);
+}
+
+.ps-ctl-btn.is-primary {
+  background-color: var(--sodium);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ps-ctl-btn.is-primary:hover {
+  background-color: var(--paper);
+  border-color: var(--paper);
+}
+
+.ps-ctl-btn[aria-pressed="true"]:not(.is-primary) {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.ps-console {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .ps-console {
+    grid-template-columns: minmax(0, 1.32fr) minmax(340px, 1fr);
+  }
+}
+
+.ps-stage-col {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid rgba(243, 172, 240, 0.45);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .ps-stage-col {
+    border-bottom: 0;
+    border-right: 1px solid rgba(243, 172, 240, 0.45);
+  }
+}
+
+.ps-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid rgba(243, 172, 240, 0.25);
+}
+
+.ps-stage-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--paper);
+  letter-spacing: -0.015em;
+}
+
+.ps-stage-sub {
+  color: var(--sodium);
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-seq-strip {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 8px var(--s4);
+  border-bottom: 1px solid rgba(243, 172, 240, 0.25);
+  overflow-x: auto;
+  background-color: #0D0D0D;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-res-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 24px;
+  padding: 0 3px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ps-res-cell:hover,
+.ps-res-cell.is-active {
+  border-color: var(--paper);
+  outline: 1px solid var(--paper);
+}
+
+.ps-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 320px;
+  background-color: #0A0A0A;
+  cursor: crosshair;
+  overflow: hidden;
+}
+
+.ps-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ps-hud-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ps-hud-chip {
+  padding: 5px 9px;
+  background-color: rgba(10, 10, 10, 0.88);
+  border: 1px solid rgba(243, 172, 240, 0.55);
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-hud-bottom {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ps-plddt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background-color: rgba(10, 10, 10, 0.9);
+  border: 1px solid rgba(243, 172, 240, 0.45);
+}
+
+.ps-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-legend-box {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+}
+
+.ps-analysis-band {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid rgba(243, 172, 240, 0.45);
+}
+
+@media (min-width: 768px) {
+  .ps-analysis-band {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+.ps-pae-box {
+  padding: var(--s3);
+  border-bottom: 1px solid rgba(243, 172, 240, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .ps-pae-box {
+    border-bottom: 0;
+    border-right: 1px solid rgba(243, 172, 240, 0.35);
+  }
+}
+
+.ps-pae-canvas {
+  width: 100%;
+  max-width: 196px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(243, 172, 240, 0.55);
+  background-color: #0A0A0A;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+
+.ps-profile-box {
+  padding: var(--s3) var(--s4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.ps-spark-canvas {
+  width: 100%;
+  height: 82px;
+  border: 1px solid rgba(243, 172, 240, 0.35);
+  background-color: #101010;
+  display: block;
+}
+
+.ps-swarm-col {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s4);
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.ps-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background-color: rgba(243, 172, 240, 0.45);
+  border: 1px solid rgba(243, 172, 240, 0.65);
+}
+
+@media (min-width: 560px) {
+  .ps-kpi-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ps-kpi-cell {
+  background-color: #101010;
+  padding: 10px 12px;
+}
+
+.ps-kpi-lbl {
+  color: var(--sodium);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ps-kpi-val {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-agents-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+@media (min-width: 640px) {
+  .ps-agents-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ps-agents-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1360px) {
+  .ps-agents-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ps-agent-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 10px;
+  border: 1px solid rgba(243, 172, 240, 0.35);
+  background-color: #111111;
+  color: var(--paper);
+  text-align: left;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.ps-agent-btn:hover {
+  border-color: var(--sodium);
+  background-color: #181818;
+}
+
+.ps-agent-btn[aria-pressed="true"] {
+  border-color: var(--sodium);
+  background-color: rgba(243, 172, 240, 0.16);
+  outline: 1px solid var(--sodium);
+}
+
+.ps-agent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ps-agent-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.ps-agent-dot {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.ps-agent-state {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-agent-state.is-lock { background-color: var(--mint); color: var(--ink); }
+.ps-agent-state.is-sys2 { background-color: var(--coral); color: var(--paper); }
+.ps-agent-state.is-eval { background-color: var(--blue); color: var(--paper); }
+
+.ps-agent-role {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.25;
+}
+
+.ps-agent-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sodium);
+}
+
+.ps-trace-pre {
+  margin: 0;
+  padding: var(--s3);
+  background-color: #121212;
+  border: 1px solid rgba(243, 172, 240, 0.45);
+  color: var(--paper);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  overflow-x: auto;
+  max-height: 158px;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}
+
 /* 404 */
 .notfound-bitmap {
   display: block;
@@ -2742,6 +3236,7 @@ const DATA = {
   nav: [
     { label: "Pipeline", href: "#/pipeline" },
     { label: "Models", href: "#/models" },
+    { label: "Swarm", href: "#/protein-swarm" },
     { label: "Benchmarks", href: "#/benchmarks" },
     { label: "Architecture", href: "#/architecture" },
     { label: "Deploy", href: "#/deploy" },
@@ -3453,6 +3948,268 @@ const DATA = {
         }
       ]
     }
+  },
+  proteinSwarm: {
+    agents: [
+      { id: "rlcd-jev-7b", name: "RLCD-Jev-7B", primitive: "Choice", color: "#D873B3", role: "Backbone (phi, psi) torsion basin selector", focusWindow: [0.0, 0.25], actionLabel: "torsion_helix_alpha" },
+      { id: "rlcd-score-pro", name: "RLCD-Score-Pro", primitive: "Score", color: "#2370E8", role: "Per-residue pLDDT quality rubric (1-5)", focusWindow: [0.15, 0.45], actionLabel: "plddt_tier_score" },
+      { id: "rlcd-rank-pair", name: "RLCD-Rank-Pair", primitive: "Score", color: "#A98BF7", role: "Long-range PAE contact-pair reranker", focusWindow: [0.25, 0.65], actionLabel: "contact_dist_rank" },
+      { id: "rlcd-choice-mini", name: "RLCD-Choice-Mini", primitive: "Choice", color: "#2BA676", role: "256-way rotamer chi packing router", focusWindow: [0.35, 0.7], actionLabel: "rotamer_chi_pack" },
+      { id: "rlcd-edge-500m", name: "RLCD-Edge-500M", primitive: "Systems", color: "#F1E58A", role: "4-bit local Van der Waals collision guard", focusWindow: [0.1, 0.55], actionLabel: "vdw_clearance_4bit" },
+      { id: "rlcd-noul-gate", name: "RLCD-Noul-Gate", primitive: "Noul", color: "#22C98A", role: "Hydrogen-bond & S-S bridge invariant gate", focusWindow: [0.45, 0.85], actionLabel: "hbond_disulfide_ok" },
+      { id: "rlcd-typesafe-ts", name: "RLCD-TypeSafe-TS", primitive: "Score", color: "#FF5A5A", role: "Covalent peptide bond & chirality validator", focusWindow: [0.05, 0.4], actionLabel: "chirality_l_form" },
+      { id: "rlcd-cascade-router", name: "RLCD-Cascade", primitive: "Systems", color: "#2370E8", role: "System-1 fold lock vs System-2 loop escalator", focusWindow: [0.55, 0.95], actionLabel: "cascade_loop_route" },
+      { id: "rlcd-guard-v2", name: "RLCD-Guard-v2", primitive: "Noul", color: "#D873B3", role: "Hydrophobic core inversion & clash veto", focusWindow: [0.3, 0.78], actionLabel: "core_hydrophobic_safe" },
+      { id: "rlcd-pixel-vision", name: "RLCD-Vision-4B", primitive: "Systems", color: "#22C98A", role: "2D PAE map & 3D symmetry TM-score verifier", focusWindow: [0.65, 1.0], actionLabel: "pae_symmetry_verify" }
+    ],
+    proteins: [
+      {
+        id: "crambin",
+        num: "01",
+        name: "Crambin",
+        pdb: "1CRN",
+        length: 46,
+        organism: "Crambe hispanica",
+        foldType: "Alpha + Beta + 3 Disulfide Locks",
+        foldMode: "crambin",
+        targetPLDDT: 96.4,
+        targetTM: 0.96,
+        targetRMSD: 0.52,
+        nativeDeltaG: -14.8,
+        seq: "TTCCPSIVARSNFNVCRLPGTPEALCATYTGCIIIPGATCPGDYAN",
+        desc: "Classic amphipathic plant seed fold pairing two parallel alpha-helices against a short antiparallel beta-sheet, cross-linked by three covalent Cys-Cys disulfide bridges.",
+        motifs: [
+          { type: "sheet", start: 0.02, end: 0.14, plddt: 94 },
+          { type: "helix", start: 0.15, end: 0.42, plddt: 98 },
+          { type: "loop", start: 0.42, end: 0.50, plddt: 82 },
+          { type: "helix", start: 0.50, end: 0.70, plddt: 97 },
+          { type: "sheet", start: 0.72, end: 0.85, plddt: 95 },
+          { type: "loop", start: 0.85, end: 1.00, plddt: 76 }
+        ],
+        bridges: [[0.06, 0.87, "S-S C3-C40"], [0.09, 0.70, "S-S C4-C32"], [0.34, 0.56, "S-S C16-C26"]]
+      },
+      {
+        id: "trp-cage",
+        num: "02",
+        name: "Trp-Cage",
+        pdb: "1L2Y",
+        length: 20,
+        organism: "Designed Miniprotein",
+        foldType: "Ultra-Fast Alpha-Cage Fold",
+        foldMode: "trpcage",
+        targetPLDDT: 94.1,
+        targetTM: 0.93,
+        targetRMSD: 0.68,
+        nativeDeltaG: -9.6,
+        seq: "NLYIQWLKDGGPSSGRPPPS",
+        desc: "Microsecond folder where an N-terminal alpha-helix collapses around hydrophobic Trp6, sealed by a 3-10 helix and polyproline C-terminal cage.",
+        motifs: [
+          { type: "helix", start: 0.05, end: 0.45, plddt: 97 },
+          { type: "helix", start: 0.50, end: 0.70, plddt: 91 },
+          { type: "loop", start: 0.70, end: 1.00, plddt: 84 }
+        ],
+        bridges: [[0.26, 0.85, "Trp6-Pro18 hydrophobic lock"]]
+      },
+      {
+        id: "ubiquitin",
+        num: "03",
+        name: "Ubiquitin",
+        pdb: "1UBQ",
+        length: 76,
+        organism: "Homo sapiens",
+        foldType: "5-Strand Beta-Grasp Superfold",
+        foldMode: "ubiquitin",
+        targetPLDDT: 97.8,
+        targetTM: 0.98,
+        targetRMSD: 0.41,
+        nativeDeltaG: -19.4,
+        seq: "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
+        desc: "Rigid 5-strand mixed beta-sheet cradling a central diagonal alpha-helix, terminated by the flexible Gly75-Gly76 conjugation tail.",
+        motifs: [
+          { type: "sheet", start: 0.02, end: 0.14, plddt: 98 },
+          { type: "sheet", start: 0.16, end: 0.28, plddt: 97 },
+          { type: "helix", start: 0.30, end: 0.48, plddt: 99 },
+          { type: "sheet", start: 0.52, end: 0.64, plddt: 96 },
+          { type: "sheet", start: 0.68, end: 0.78, plddt: 96 },
+          { type: "sheet", start: 0.82, end: 0.92, plddt: 95 },
+          { type: "loop", start: 0.92, end: 1.00, plddt: 58 }
+        ],
+        bridges: [[0.08, 0.86, "Beta1-Beta5 backbone clamp"], [0.38, 0.58, "Leu30-Ile44 core"]]
+      },
+      {
+        id: "villin",
+        num: "04",
+        name: "Villin HP35",
+        pdb: "1VII",
+        length: 35,
+        organism: "Gallus gallus",
+        foldType: "Compact 3-Helix Bundle",
+        foldMode: "villin",
+        targetPLDDT: 95.3,
+        targetTM: 0.95,
+        targetRMSD: 0.59,
+        nativeDeltaG: -11.2,
+        seq: "LSDEDFKAVFGMTRSAFANLPLWKQQNLKKEKGLF",
+        desc: "Autonomous 35-residue three-helix domain packed around three buried phenylalanine aromatic rings (Phe6, Phe10, Phe17) without disulfide bonds.",
+        motifs: [
+          { type: "helix", start: 0.06, end: 0.30, plddt: 96 },
+          { type: "loop", start: 0.30, end: 0.38, plddt: 83 },
+          { type: "helix", start: 0.38, end: 0.60, plddt: 97 },
+          { type: "loop", start: 0.60, end: 0.68, plddt: 81 },
+          { type: "helix", start: 0.68, end: 0.94, plddt: 95 }
+        ],
+        bridges: [[0.18, 0.50, "Phe6-Phe17 aromatic stack"], [0.48, 0.80, "Trp24 core lock"]]
+      },
+      {
+        id: "zinc-finger",
+        num: "05",
+        name: "Zif268 Finger",
+        pdb: "1ZAA",
+        length: 28,
+        organism: "Mus musculus",
+        foldType: "Beta-Beta-Alpha Zn2+ Domain",
+        foldMode: "zincfinger",
+        targetPLDDT: 93.7,
+        targetTM: 0.94,
+        targetRMSD: 0.64,
+        nativeDeltaG: -13.1,
+        seq: "YACPVESCDRRFSRSDELTRHIRIHTGQ",
+        desc: "Cys2His2 transcription motif where an antiparallel beta-hairpin locks onto a DNA-reading alpha-helix around a tetrahedral Zinc coordination center.",
+        motifs: [
+          { type: "sheet", start: 0.04, end: 0.24, plddt: 94 },
+          { type: "sheet", start: 0.28, end: 0.46, plddt: 95 },
+          { type: "loop", start: 0.46, end: 0.54, plddt: 78 },
+          { type: "helix", start: 0.54, end: 0.92, plddt: 97 }
+        ],
+        bridges: [[0.10, 0.72, "Zn2+ Cys3-His21"], [0.26, 0.86, "Zn2+ Cys6-His25"]]
+      },
+      {
+        id: "gfp-barrel",
+        num: "06",
+        name: "GFP Beta-Can",
+        pdb: "1GFL",
+        length: 238,
+        organism: "Aequorea victoria",
+        foldType: "11-Strand Closed Beta-Barrel",
+        foldMode: "betabarrel",
+        targetPLDDT: 96.9,
+        targetTM: 0.97,
+        targetRMSD: 0.71,
+        nativeDeltaG: -28.4,
+        seq: "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTT",
+        desc: "Cylindrical 11-strand antiparallel beta-barrel shielding an internal coaxial helix bearing the green-fluorescent Ser65-Tyr66-Gly67 chromophore.",
+        motifs: [
+          { type: "sheet", start: 0.03, end: 0.22, plddt: 97 },
+          { type: "helix", start: 0.24, end: 0.34, plddt: 98 },
+          { type: "sheet", start: 0.35, end: 0.64, plddt: 97 },
+          { type: "loop", start: 0.64, end: 0.70, plddt: 74 },
+          { type: "sheet", start: 0.70, end: 0.97, plddt: 96 }
+        ],
+        bridges: [[0.08, 0.90, "Strand1-Strand11 barrel seam"], [0.29, 0.55, "SYG65 chromophore shield"]]
+      },
+      {
+        id: "insulin",
+        num: "07",
+        name: "Insulin A/B",
+        pdb: "4INS",
+        length: 51,
+        organism: "Bos taurus",
+        foldType: "Twin-Chain Disulfide Dimer",
+        foldMode: "insulin",
+        targetPLDDT: 94.8,
+        targetTM: 0.95,
+        targetRMSD: 0.58,
+        nativeDeltaG: -16.3,
+        seq: "GIVEQCCTSICSLYQLENYCNFVNQHLCGSHLVEALYLVCGERGFFYTPKA",
+        desc: "Two disulfide-tethered polypeptide chains forming an antiparallel A-chain helical pair packed orthogonal to the central B-chain alpha-helix.",
+        motifs: [
+          { type: "helix", start: 0.04, end: 0.24, plddt: 95 },
+          { type: "loop", start: 0.24, end: 0.34, plddt: 82 },
+          { type: "helix", start: 0.34, end: 0.50, plddt: 96 },
+          { type: "helix", start: 0.56, end: 0.82, plddt: 97 },
+          { type: "sheet", start: 0.84, end: 0.96, plddt: 88 }
+        ],
+        bridges: [[0.14, 0.60, "A7-B7 inter-chain S-S"], [0.38, 0.78, "A20-B19 inter-chain S-S"]]
+      },
+      {
+        id: "lysozyme",
+        num: "08",
+        name: "Lysozyme",
+        pdb: "1LYZ",
+        length: 129,
+        organism: "Gallus gallus",
+        foldType: "Two-Lobe Alpha/Beta Active Cleft",
+        foldMode: "lysozyme",
+        targetPLDDT: 97.1,
+        targetTM: 0.97,
+        targetRMSD: 0.49,
+        nativeDeltaG: -22.5,
+        seq: "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGS",
+        desc: "Bacteriolytic hydrolase split into an alpha-helical lobe and an antiparallel beta-lobe enclosing the Glu35/Asp52 catalytic cleavage cleft.",
+        motifs: [
+          { type: "helix", start: 0.04, end: 0.28, plddt: 98 },
+          { type: "sheet", start: 0.30, end: 0.52, plddt: 96 },
+          { type: "loop", start: 0.52, end: 0.59, plddt: 79 },
+          { type: "helix", start: 0.60, end: 0.92, plddt: 98 },
+          { type: "loop", start: 0.92, end: 1.00, plddt: 68 }
+        ],
+        bridges: [[0.06, 0.94, "Cys6-Cys127 clamp"], [0.22, 0.82, "Cys30-Cys115 cleft"]]
+      },
+      {
+        id: "rhodopsin",
+        num: "09",
+        name: "Rhodopsin 7TM",
+        pdb: "1F88",
+        length: 348,
+        organism: "Bos taurus",
+        foldType: "7-Transmembrane GPCR Bundle",
+        foldMode: "rhodopsin7tm",
+        targetPLDDT: 92.6,
+        targetTM: 0.93,
+        targetRMSD: 0.89,
+        nativeDeltaG: -31.2,
+        seq: "MNGTEGPNFYVPFSNKTGVVRSPFEAPQYYLAEPWQFSMLAAYMFLLIML",
+        desc: "Light-sensing G-protein-coupled receptor woven from seven parallel transmembrane alpha-helices housing retinal Lys296 with disordered extracellular loops.",
+        motifs: [
+          { type: "helix", start: 0.06, end: 0.17, plddt: 95 },
+          { type: "helix", start: 0.20, end: 0.31, plddt: 96 },
+          { type: "helix", start: 0.34, end: 0.45, plddt: 96 },
+          { type: "loop", start: 0.45, end: 0.52, plddt: 54 },
+          { type: "helix", start: 0.52, end: 0.63, plddt: 95 },
+          { type: "helix", start: 0.66, end: 0.77, plddt: 94 },
+          { type: "helix", start: 0.80, end: 0.92, plddt: 95 },
+          { type: "loop", start: 0.92, end: 1.00, plddt: 47 }
+        ],
+        bridges: [[0.28, 0.50, "Cys110-Cys187 extracellular lock"], [0.40, 0.86, "Retinal pocket"]]
+      },
+      {
+        id: "tim-barrel",
+        num: "10",
+        name: "TIM Barrel",
+        pdb: "1TIM",
+        length: 247,
+        organism: "Gallus gallus",
+        foldType: "8-Fold (Beta/Alpha)8 Toroid",
+        foldMode: "timbarrel",
+        targetPLDDT: 98.2,
+        targetTM: 0.98,
+        targetRMSD: 0.44,
+        nativeDeltaG: -29.7,
+        seq: "APRKFFVGGNWKMNGKRKSLGELIHTLDGAKLSADTEVVCGAPSIYLDFAR",
+        desc: "Canonical 8-fold symmetric enzyme toroid combining an inner cylinder of 8 parallel beta-strands ringed by 8 outer amphipathic alpha-helices.",
+        motifs: [
+          { type: "sheet", start: 0.03, end: 0.11, plddt: 98 },
+          { type: "helix", start: 0.12, end: 0.22, plddt: 99 },
+          { type: "sheet", start: 0.24, end: 0.33, plddt: 98 },
+          { type: "helix", start: 0.34, end: 0.46, plddt: 98 },
+          { type: "sheet", start: 0.48, end: 0.58, plddt: 98 },
+          { type: "helix", start: 0.60, end: 0.72, plddt: 99 },
+          { type: "sheet", start: 0.74, end: 0.84, plddt: 97 },
+          { type: "helix", start: 0.86, end: 0.97, plddt: 98 }
+        ],
+        bridges: [[0.06, 0.80, "Inner 8-strand closure"], [0.20, 0.68, "Catalytic loop lid"]]
+      }
+    ]
   }
 };
 
@@ -3636,6 +4393,19 @@ const APP = (() => {
       presetId: "refund-ok",
       payloadText: JSON.stringify(DATA.workbench.presets.choice[0].payload, null, 2),
       collapsedDirs: {}
+    },
+    proteinSwarm: {
+      proteinId: "crambin",
+      cycle: 8,
+      playing: false,
+      threshold: 0.92,
+      selectedAgentId: null,
+      hoveredResidue: -1,
+      pinnedResidue: -1,
+      viewMode: "plddt",
+      yaw: 0.45,
+      pitch: 0.32,
+      zoom: 1.0
     },
     badge: Object.assign(
       { grid: defaultBadgeGrid(), name: "Decision-v1" },
@@ -4860,6 +5630,14 @@ const APP = (() => {
         </div>
       </section>
 
+      <section class="sec" id="protein-swarm" data-surface="ink" data-pager="Protein Swarm">
+        <div class="grid">
+          <p class="col-1-3 t-micro">(Protein Folding Swarm)</p>
+          <h2 class="col-5-12 t-h2 t-paper reveal-text">Ten RLCD swarm agents folding ten proteins by calibrated consensus.</h2>
+        </div>
+        <div class="grid ps-wrap" id="protein-swarm-host"></div>
+      </section>
+
       <section class="sec" id="poster" data-surface="paper" data-pager="Poster wall">
         <div class="grid">
           <div class="poster-head-left t-small">
@@ -4909,6 +5687,7 @@ const APP = (() => {
     initTrackPanels(wbCtrl);
     initDaysSection();
     initSpeakersPreview();
+    initProteinSwarm();
     initPosterWall();
     buildCapacityGrid(document.getElementById("home-capacity-wrap"), {});
 
@@ -4936,9 +5715,19 @@ const APP = (() => {
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(fitHeroSplitLines);
     }
-    const splitRo = new ResizeObserver(fitHeroSplitLines);
+    let splitRaf = 0;
+    const splitRo = new ResizeObserver(() => {
+      if (splitRaf) window.cancelAnimationFrame(splitRaf);
+      splitRaf = window.requestAnimationFrame(() => {
+        splitRaf = 0;
+        fitHeroSplitLines();
+      });
+    });
     if (splitWrap) splitRo.observe(splitWrap);
-    state.routeCleanup.push(() => splitRo.disconnect());
+    state.routeCleanup.push(() => {
+      if (splitRaf) window.cancelAnimationFrame(splitRaf);
+      splitRo.disconnect();
+    });
   }
 
   // L1 Hero Particle Canvas
@@ -6149,6 +6938,1219 @@ const APP = (() => {
       const canvas = grid.querySelector(`canvas[data-spid="${sp.id}"]`);
       if (canvas) initPortraitCanvas(canvas, sp, {});
     });
+  }
+
+  // L6B Protein Folding RLCD Swarm
+  function initProteinSwarm() {
+    const host = document.getElementById("protein-swarm-host");
+    if (!host || !DATA.proteinSwarm) return;
+
+    const psClamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+    const psLerp = (a, b, t) => a + (b - a) * t;
+    const smoothstep = t => t * t * (3 - 2 * t);
+
+    const PS_CFG = DATA.proteinSwarm;
+    const PS_AGENTS = PS_CFG.agents;
+    const PS_PROTEINS = PS_CFG.proteins;
+    const psSt = state.proteinSwarm;
+
+    function plddtColor(score) {
+      if (score >= 90) return "#2370E8";
+      if (score >= 70) return "#22C98A";
+      if (score >= 50) return "#F1E58A";
+      return "#FF5A5A";
+    }
+
+    function motifAt(protein, frac) {
+      for (let i = 0; i < protein.motifs.length; i++) {
+        const m = protein.motifs[i];
+        if (frac >= m.start && frac <= m.end) return m;
+      }
+      return protein.motifs[protein.motifs.length - 1] || { type: "loop", plddt: 72 };
+    }
+
+    function motifColor(type) {
+      if (type === "helix") return "#D873B3";
+      if (type === "sheet") return "#2370E8";
+      return "#F3ACF0";
+    }
+
+    function residueMotifCode(type) {
+      if (type === "helix") return "alpha-helix";
+      if (type === "sheet") return "beta-strand";
+      return "loop/coil";
+    }
+
+    // Generate deterministic unfolded random coil + AlphaFold-inspired native 3D folds
+    const geomCache = new Map();
+    function buildGeometry(protein) {
+      if (geomCache.has(protein.id)) return geomCache.get(protein.id);
+      const N = protein.seq.length;
+      const rng = makeRng(hashStr("coil:" + protein.id));
+      const coilPts = [];
+      let cx = -1.65, cy = 0.25 * (rng() - 0.5), cz = 0;
+      for (let i = 0; i < N; i++) {
+        const u = i / Math.max(1, N - 1);
+        cx = psLerp(-1.65, 1.65, u) + (rng() - 0.5) * 0.14;
+        cy += (rng() - 0.5) * 0.28 - cy * 0.14;
+        cz += (rng() - 0.5) * 0.28 - cz * 0.14;
+        coilPts.push([cx, cy, cz]);
+      }
+
+      const nativePts = [];
+      const mode = protein.foldMode;
+
+      for (let i = 0; i < N; i++) {
+        const u = i / Math.max(1, N - 1);
+        let x = 0, y = 0, z = 0;
+
+        if (mode === "crambin") {
+          if (u < 0.14) {
+            const t = u / 0.14;
+            x = -0.95 + t * 0.65;
+            y = -0.55 + Math.sin(i * 1.9) * 0.11;
+            z = 0.52;
+          } else if (u < 0.42) {
+            const t = (u - 0.14) / 0.28;
+            const a = t * Math.PI * 5.2;
+            x = -0.25 + t * 1.15;
+            y = 0.36 + Math.cos(a) * 0.23;
+            z = 0.28 + Math.sin(a) * 0.23;
+          } else if (u < 0.50) {
+            const t = (u - 0.42) / 0.08;
+            x = 0.90 + Math.sin(t * Math.PI) * 0.22;
+            y = psLerp(0.36, -0.18, t);
+            z = psLerp(0.28, -0.32, t);
+          } else if (u < 0.70) {
+            const t = (u - 0.50) / 0.20;
+            const a = t * Math.PI * 4.2;
+            x = 0.85 - t * 1.20;
+            y = -0.18 + Math.cos(a) * 0.22;
+            z = -0.32 + Math.sin(a) * 0.22;
+          } else if (u < 0.85) {
+            const t = (u - 0.70) / 0.15;
+            x = -0.35 - t * 0.52;
+            y = -0.52 + Math.sin(i * 2.0) * 0.10;
+            z = psLerp(-0.22, 0.22, t);
+          } else {
+            const t = (u - 0.85) / 0.15;
+            x = -0.87 + Math.sin(t * 2.8) * 0.18;
+            y = psLerp(-0.52, -0.15, t);
+            z = psLerp(0.22, 0.68, t);
+          }
+        } else if (mode === "trpcage") {
+          if (u < 0.46) {
+            const t = u / 0.46;
+            const a = t * Math.PI * 4.6;
+            x = -0.85 + t * 1.35;
+            y = 0.22 + Math.cos(a) * 0.24;
+            z = Math.sin(a) * 0.24;
+          } else if (u < 0.70) {
+            const t = (u - 0.46) / 0.24;
+            const a = t * Math.PI * 2.8;
+            x = 0.50 - t * 0.65;
+            y = psLerp(0.22, -0.38, t) + Math.cos(a) * 0.16;
+            z = 0.28 + Math.sin(a) * 0.16;
+          } else {
+            const t = (u - 0.70) / 0.30;
+            const arc = t * Math.PI * 1.15;
+            x = -0.15 - Math.sin(arc) * 0.62;
+            y = -0.38 + Math.sin(t * Math.PI) * 0.38;
+            z = 0.25 - t * 0.68;
+          }
+        } else if (mode === "ubiquitin") {
+          if (u < 0.14) {
+            const t = u / 0.14;
+            x = -0.88 + t * 1.45;
+            y = -0.64 + Math.sin(i * 2.1) * 0.08;
+            z = -0.35;
+          } else if (u < 0.28) {
+            const t = (u - 0.14) / 0.14;
+            x = 0.57 - t * 1.42;
+            y = -0.44 + Math.sin(i * 2.1) * 0.08;
+            z = -0.10;
+          } else if (u < 0.48) {
+            const t = (u - 0.28) / 0.20;
+            const a = t * Math.PI * 6.0;
+            x = -0.78 + t * 1.56;
+            y = 0.44 + Math.cos(a) * 0.21;
+            z = 0.10 + Math.sin(a) * 0.21;
+          } else if (u < 0.64) {
+            const t = (u - 0.48) / 0.16;
+            x = 0.70 - t * 1.38;
+            y = -0.22 + Math.sin(i * 2.1) * 0.08;
+            z = 0.30;
+          } else if (u < 0.78) {
+            const t = (u - 0.64) / 0.14;
+            x = -0.68 + t * 1.32;
+            y = -0.04 + Math.sin(i * 2.1) * 0.08;
+            z = 0.52;
+          } else if (u < 0.92) {
+            const t = (u - 0.78) / 0.14;
+            x = 0.62 - t * 1.38;
+            y = -0.58 + Math.sin(i * 2.1) * 0.08;
+            z = 0.15;
+          } else {
+            const t = (u - 0.92) / 0.08;
+            x = -0.76 - t * 0.55;
+            y = -0.58 + Math.sin(t * 4.5) * 0.24;
+            z = 0.15 + t * 0.45;
+          }
+        } else if (mode === "villin") {
+          const corners = [
+            [-0.52, 0.0, 0.45],
+            [0.54, 0.0, 0.36],
+            [0.02, 0.0, -0.55]
+          ];
+          if (u < 0.30) {
+            const t = u / 0.30;
+            const a = t * Math.PI * 4.8;
+            x = corners[0][0] + Math.cos(a) * 0.22;
+            y = -0.82 + t * 1.64;
+            z = corners[0][2] + Math.sin(a) * 0.22;
+          } else if (u < 0.38) {
+            const t = (u - 0.30) / 0.08;
+            x = psLerp(corners[0][0], corners[1][0], t);
+            y = 0.82 + Math.sin(t * Math.PI) * 0.22;
+            z = psLerp(corners[0][2], corners[1][2], t);
+          } else if (u < 0.60) {
+            const t = (u - 0.38) / 0.22;
+            const a = t * Math.PI * 4.4;
+            x = corners[1][0] + Math.cos(a) * 0.22;
+            y = 0.82 - t * 1.64;
+            z = corners[1][2] + Math.sin(a) * 0.22;
+          } else if (u < 0.68) {
+            const t = (u - 0.60) / 0.08;
+            x = psLerp(corners[1][0], corners[2][0], t);
+            y = -0.82 - Math.sin(t * Math.PI) * 0.22;
+            z = psLerp(corners[1][2], corners[2][2], t);
+          } else {
+            const t = (u - 0.68) / 0.32;
+            const a = t * Math.PI * 5.0;
+            x = corners[2][0] + Math.cos(a) * 0.22;
+            y = -0.82 + t * 1.64;
+            z = corners[2][2] + Math.sin(a) * 0.22;
+          }
+        } else if (mode === "zincfinger") {
+          if (u < 0.24) {
+            const t = u / 0.24;
+            x = -0.85 + t * 1.45;
+            y = -0.45 + Math.sin(i * 2.2) * 0.08;
+            z = -0.35 + t * 0.15;
+          } else if (u < 0.48) {
+            const t = (u - 0.24) / 0.24;
+            x = 0.60 - t * 1.45;
+            y = -0.22 + Math.sin(i * 2.2) * 0.08;
+            z = 0.28 - t * 0.12;
+          } else if (u < 0.54) {
+            const t = (u - 0.48) / 0.06;
+            x = -0.85;
+            y = psLerp(-0.22, 0.38, t);
+            z = psLerp(0.16, 0.0, t);
+          } else {
+            const t = (u - 0.54) / 0.46;
+            const a = t * Math.PI * 6.0;
+            x = -0.80 + t * 1.65;
+            y = 0.42 + Math.cos(a) * 0.23;
+            z = Math.sin(a) * 0.23;
+          }
+        } else if (mode === "betabarrel") {
+          if (u >= 0.24 && u <= 0.34) {
+            const t = (u - 0.24) / 0.10;
+            const a = t * Math.PI * 4.5;
+            x = Math.cos(a) * 0.16;
+            y = -0.78 + t * 1.56;
+            z = Math.sin(a) * 0.16;
+          } else {
+            const strands = 11;
+            const sIdx = Math.min(strands - 1, Math.floor(u * strands));
+            const sFrac = (u * strands) - sIdx;
+            const dir = sIdx % 2 === 0 ? 1 : -1;
+            const angleBase = (sIdx / strands) * Math.PI * 2;
+            const shear = (sFrac - 0.5) * 0.38 * dir;
+            const r = 0.92 + Math.sin(i * 2.1) * 0.05;
+            x = Math.cos(angleBase + shear) * r;
+            y = dir * (-0.88 + sFrac * 1.76);
+            z = Math.sin(angleBase + shear) * r;
+          }
+        } else if (mode === "insulin") {
+          if (u < 0.24) {
+            const t = u / 0.24;
+            const a = t * Math.PI * 4.2;
+            x = -0.75 + t * 1.15;
+            y = 0.46 + Math.cos(a) * 0.19;
+            z = -0.28 + Math.sin(a) * 0.19;
+          } else if (u < 0.34) {
+            const t = (u - 0.24) / 0.10;
+            x = 0.40 + Math.sin(t * Math.PI) * 0.22;
+            y = 0.46;
+            z = psLerp(-0.28, 0.32, t);
+          } else if (u < 0.52) {
+            const t = (u - 0.34) / 0.18;
+            const a = t * Math.PI * 3.8;
+            x = 0.40 - t * 1.05;
+            y = 0.42 + Math.cos(a) * 0.19;
+            z = 0.32 + Math.sin(a) * 0.19;
+          } else if (u < 0.57) {
+            const t = (u - 0.52) / 0.05;
+            x = psLerp(-0.65, -0.35, t);
+            y = psLerp(0.42, -0.36, t);
+            z = psLerp(0.32, -0.58, t);
+          } else if (u < 0.84) {
+            const t = (u - 0.57) / 0.27;
+            const a = t * Math.PI * 5.2;
+            x = Math.cos(a) * 0.21;
+            y = -0.34 + Math.sin(a) * 0.21;
+            z = -0.78 + t * 1.56;
+          } else {
+            const t = (u - 0.84) / 0.16;
+            x = t * 0.88;
+            y = -0.45 + Math.sin(i * 2.0) * 0.09;
+            z = 0.78 - t * 0.42;
+          }
+        } else if (mode === "lysozyme") {
+          if (u < 0.28) {
+            const t = u / 0.28;
+            const a = t * Math.PI * 5.5;
+            x = -0.95 + t * 0.85;
+            y = 0.34 + Math.cos(a) * 0.24;
+            z = 0.15 + Math.sin(a) * 0.24;
+          } else if (u < 0.52) {
+            const t = (u - 0.28) / 0.24;
+            const fold = (t * 3) % 1;
+            const pass = Math.floor(t * 3);
+            const dir = pass % 2 === 0 ? 1 : -1;
+            x = 0.25 + dir * (fold - 0.5) * 0.85;
+            y = -0.45 + pass * 0.24 + Math.sin(i * 2.0) * 0.06;
+            z = -0.20 + pass * 0.20;
+          } else if (u < 0.59) {
+            const t = (u - 0.52) / 0.07;
+            x = psLerp(0.60, -0.35, t);
+            y = psLerp(0.05, -0.25, t);
+            z = psLerp(0.25, -0.42, t);
+          } else if (u < 0.92) {
+            const t = (u - 0.59) / 0.33;
+            const a = t * Math.PI * 6.5;
+            x = -0.35 - Math.sin(t * Math.PI) * 0.55;
+            y = -0.30 + t * 0.95 + Math.cos(a) * 0.21;
+            z = -0.42 + Math.sin(a) * 0.21;
+          } else {
+            const t = (u - 0.92) / 0.08;
+            x = -0.45 + t * 0.35;
+            y = 0.65 - t * 0.25;
+            z = 0.10 + t * 0.45;
+          }
+        } else if (mode === "rhodopsin7tm") {
+          const tmCount = 7;
+          const idx = Math.min(tmCount - 1, Math.floor(u * tmCount));
+          const frac = u * tmCount - idx;
+          const arcAngle = psLerp(-1.15, 1.15, idx / (tmCount - 1));
+          const cxTm = Math.sin(arcAngle) * 1.12;
+          const czTm = Math.cos(arcAngle) * 0.52 - 0.25;
+          const dir = idx % 2 === 0 ? 1 : -1;
+          if (frac < 0.12 || frac > 0.88) {
+            const edgeY = dir * (frac < 0.12 ? -0.92 : 0.92);
+            x = cxTm + Math.sin(frac * 18) * 0.16;
+            y = edgeY + (frac > 0.88 ? dir * 0.16 : -dir * 0.16);
+            z = czTm + (idx === 3 ? 0.22 : 0);
+          } else {
+            const ht = (frac - 0.12) / 0.76;
+            const a = ht * Math.PI * 4.4;
+            x = cxTm + Math.cos(a) * 0.15;
+            y = dir * psLerp(-0.84, 0.84, ht);
+            z = czTm + Math.sin(a) * 0.15;
+          }
+        } else {
+          // Canonical 8-fold TIM (beta/alpha)8 barrel toroid
+          const segs = 8;
+          const seg = Math.min(segs - 1, Math.floor(u * segs));
+          const lf = u * segs - seg;
+          const theta = (seg / segs) * Math.PI * 2;
+          const nextTheta = ((seg + 1) / segs) * Math.PI * 2;
+          if (lf < 0.42) {
+            const st = lf / 0.42;
+            const r = 0.54 + Math.sin(i * 2.0) * 0.04;
+            x = Math.cos(theta) * r;
+            y = -0.68 + st * 1.36;
+            z = Math.sin(theta) * r;
+          } else if (lf < 0.52) {
+            const lt = (lf - 0.42) / 0.10;
+            const a = psLerp(theta, theta + 0.34, lt);
+            const r = psLerp(0.54, 1.12, lt);
+            x = Math.cos(a) * r;
+            y = 0.68 + Math.sin(lt * Math.PI) * 0.16;
+            z = Math.sin(a) * r;
+          } else if (lf < 0.92) {
+            const ht = (lf - 0.52) / 0.40;
+            const a = ht * Math.PI * 3.8;
+            const baseA = theta + 0.36;
+            const r = 1.12 + Math.cos(a) * 0.15;
+            x = Math.cos(baseA) * r;
+            y = 0.68 - ht * 1.36;
+            z = Math.sin(baseA) * r + Math.sin(a) * 0.15;
+          } else {
+            const lt = (lf - 0.92) / 0.08;
+            const a = psLerp(theta + 0.36, nextTheta, lt);
+            const r = psLerp(1.12, 0.54, lt);
+            x = Math.cos(a) * r;
+            y = -0.68 - Math.sin(lt * Math.PI) * 0.14;
+            z = Math.sin(a) * r;
+          }
+        }
+        nativePts.push([x, y, z]);
+      }
+
+      // Normalize centroid & scale bounding radius for consistent 3D viewport framing
+      let sx = 0, sy = 0, sz = 0;
+      for (let i = 0; i < N; i++) {
+        sx += nativePts[i][0];
+        sy += nativePts[i][1];
+        sz += nativePts[i][2];
+      }
+      sx /= N; sy /= N; sz /= N;
+      let maxR = 0.001;
+      for (let i = 0; i < N; i++) {
+        nativePts[i][0] -= sx;
+        nativePts[i][1] -= sy;
+        nativePts[i][2] -= sz;
+        const r = Math.hypot(nativePts[i][0], nativePts[i][1], nativePts[i][2]);
+        if (r > maxR) maxR = r;
+      }
+      const scale = 1.32 / maxR;
+      for (let i = 0; i < N; i++) {
+        nativePts[i][0] *= scale;
+        nativePts[i][1] *= scale;
+        nativePts[i][2] *= scale;
+      }
+
+      const out = { coilPts, nativePts };
+      geomCache.set(protein.id, out);
+      return out;
+    }
+
+    // Swarm Consensus Evaluator at discrete or continuous cycle
+    function evaluateSwarm(protein, cycleFloat, threshold) {
+      const cycle = psClamp(Math.round(cycleFloat), 0, 8);
+      const foldFrac = psClamp(cycleFloat / 8, 0, 1);
+      const ease = smoothstep(foldFrac);
+      const N = protein.seq.length;
+      const geom = buildGeometry(protein);
+
+      // Compute per-residue coordinates & live pLDDT
+      const coords = new Array(N);
+      const resPLDDT = new Array(N);
+      const resMotif = new Array(N);
+      let plddtSum = 0;
+
+      for (let i = 0; i < N; i++) {
+        const u = i / Math.max(1, N - 1);
+        const m = motifAt(protein, u);
+        resMotif[i] = m.type;
+        const cPt = geom.coilPts[i];
+        const nPt = geom.nativePts[i];
+        coords[i] = [
+          psLerp(cPt[0], nPt[0], ease),
+          psLerp(cPt[1], nPt[1], ease),
+          psLerp(cPt[2], nPt[2], ease)
+        ];
+        const jitter = ((hashStr(protein.id + ":" + i) % 9) - 4) * 0.6;
+        const coilStart = 24 + (i % 7) * 1.8;
+        const convRate = m.type === "loop" ? Math.pow(foldFrac, 1.32) : Math.pow(foldFrac, 0.78);
+        const score = psClamp(psLerp(coilStart, m.plddt + jitter, convRate), 18, 99.4);
+        resPLDDT[i] = score;
+        plddtSum += score;
+      }
+
+      const meanPLDDT = plddtSum / N;
+      const tmScore = psLerp(0.18, protein.targetTM, ease);
+      const rmsd = psLerp(14.8, protein.targetRMSD, Math.pow(foldFrac, 0.88));
+      const deltaG = psLerp(3.4, protein.nativeDeltaG, ease);
+
+      // Evaluate each of the 10 RLCD swarm agents
+      const agentResults = PS_AGENTS.map(ag => {
+        const iStart = Math.max(0, Math.floor(ag.focusWindow[0] * (N - 1)));
+        const iEnd = Math.min(N - 1, Math.ceil(ag.focusWindow[1] * (N - 1)));
+        let winSum = 0, winCnt = 0;
+        for (let k = iStart; k <= iEnd; k++) {
+          winSum += resPLDDT[k];
+          winCnt++;
+        }
+        const winPLDDT = winSum / Math.max(1, winCnt);
+        const detSeed = (hashStr(protein.id + ":" + ag.id + ":" + cycle) % 100) / 100;
+        const baseConf = 0.42 + (winPLDDT / 100) * 0.56 + (detSeed - 0.5) * 0.04;
+        const p = Number(psClamp(baseConf * (0.62 + 0.38 * ease), 0.31, 0.994).toFixed(3));
+
+        let status = "EVAL";
+        if (p >= threshold) status = "LOCKED";
+        else if (cycle >= 6) status = "SYSTEM-2";
+
+        return {
+          agent: ag,
+          iStart,
+          iEnd,
+          winPLDDT,
+          p,
+          status
+        };
+      });
+
+      const lockedCount = agentResults.filter(r => r.status === "LOCKED").length;
+      const sys2Count = agentResults.filter(r => r.status === "SYSTEM-2").length;
+
+      let phaseLabel = "Unfolded Random Coil";
+      if (cycle >= 7) phaseLabel = sys2Count === 0 ? "Native Swarm Consensus" : "Native + System-2 Loop";
+      else if (cycle >= 5) phaseLabel = "Disulfide & H-Bond Lock";
+      else if (cycle >= 2) phaseLabel = "Coarse Secondary Collapse";
+
+      return {
+        cycle,
+        foldFrac,
+        ease,
+        coords,
+        resPLDDT,
+        resMotif,
+        meanPLDDT,
+        tmScore,
+        rmsd,
+        deltaG,
+        agentResults,
+        lockedCount,
+        sys2Count,
+        phaseLabel
+      };
+    }
+
+    // Shell DOM
+    host.innerHTML = `
+      <div class="ps-shell">
+        <div class="ps-protein-strip" id="ps-protein-strip" role="group" aria-label="Select protein folding benchmark target"></div>
+        <div class="ps-toolbar">
+          <div class="ps-toolbar-left">
+            <button type="button" class="ps-ctl-btn is-primary" id="ps-solve-btn">Solve Fold</button>
+            <button type="button" class="ps-ctl-btn" id="ps-step-btn">Step +1 Cycle</button>
+            <button type="button" class="ps-ctl-btn" id="ps-reset-coil-btn">Reset Coil</button>
+            <button type="button" class="ps-ctl-btn" id="ps-reset-view-btn">Reset View</button>
+          </div>
+          <div class="ps-toolbar-right">
+            <button type="button" class="ps-ctl-btn" data-psview="plddt" aria-pressed="true">pLDDT</button>
+            <button type="button" class="ps-ctl-btn" data-psview="motif" aria-pressed="false">Motifs</button>
+            <button type="button" class="ps-ctl-btn" data-psview="bridges" aria-pressed="false">Bridges</button>
+            <label class="t-micro" style="display:inline-flex;align-items:center;gap:8px;margin-left:6px;color:var(--sodium);">
+              <span>τ <strong id="ps-thresh-val" style="color:var(--paper);font-variant-numeric:tabular-nums;">0.92</strong></span>
+              <input type="range" class="wb-range" id="ps-thresh-slider" min="0.75" max="0.99" step="0.01" value="0.92" style="width:112px;">
+            </label>
+          </div>
+        </div>
+        <div class="ps-console">
+          <div class="ps-stage-col">
+            <div class="ps-stage-head">
+              <div>
+                <h3 class="ps-stage-title" id="ps-stage-title"></h3>
+              </div>
+              <div class="ps-stage-sub t-micro" id="ps-stage-sub"></div>
+            </div>
+            <div class="ps-seq-strip" id="ps-seq-strip" aria-label="Amino acid sequence confidence strip"></div>
+            <div class="ps-viewport" id="ps-viewport">
+              <canvas id="ps-3d-canvas" aria-label="Interactive 3D AlphaFold-style protein backbone canvas"></canvas>
+              <div class="ps-hud-top">
+                <div class="ps-hud-chip t-micro" id="ps-hud-cycle"></div>
+                <div class="ps-hud-chip t-micro" id="ps-hud-probe">Drag to orbit · Scroll to zoom · Click residue</div>
+              </div>
+              <div class="ps-hud-bottom">
+                <div class="ps-plddt-legend">
+                  <span class="ps-legend-item"><span class="ps-legend-box" style="background:#2370E8;"></span>&gt;90 Very High</span>
+                  <span class="ps-legend-item"><span class="ps-legend-box" style="background:#22C98A;"></span>70–90 Confident</span>
+                  <span class="ps-legend-item"><span class="ps-legend-box" style="background:#F1E58A;"></span>50–70 Low</span>
+                  <span class="ps-legend-item"><span class="ps-legend-box" style="background:#FF5A5A;"></span>&lt;50 Disordered</span>
+                </div>
+                <div class="ps-hud-chip t-micro" id="ps-hud-bridges"></div>
+              </div>
+            </div>
+            <div class="ps-analysis-band">
+              <div class="ps-pae-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="t-micro" style="color:var(--sodium);">PAE Matrix (Å)</span>
+                  <span class="t-micro" id="ps-pae-pair" style="color:var(--paper);opacity:0.85;">0–30 Å</span>
+                </div>
+                <canvas class="ps-pae-canvas" id="ps-pae-canvas" width="196" height="196" aria-label="Predicted Aligned Error contact heatmap"></canvas>
+              </div>
+              <div class="ps-profile-box">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span class="t-micro" style="color:var(--sodium);">Per-Residue pLDDT &amp; τ Gate</span>
+                    <span class="t-micro" id="ps-spark-meta" style="color:var(--paper);opacity:0.85;"></span>
+                  </div>
+                  <canvas class="ps-spark-canvas" id="ps-spark-canvas" height="82" aria-label="Per-residue pLDDT profile"></canvas>
+                </div>
+                <p class="t-small" id="ps-prot-desc" style="margin:0;color:rgba(255,255,255,0.82);"></p>
+              </div>
+            </div>
+          </div>
+          <div class="ps-swarm-col">
+            <div class="ps-kpi-strip" id="ps-kpi-strip"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="t-micro" style="color:var(--sodium);">10 RLCD Swarm Agents</span>
+              <span class="t-micro" id="ps-consensus-summary" style="color:var(--paper);"></span>
+            </div>
+            <div class="ps-agents-list" id="ps-agents-list"></div>
+            <div>
+              <div class="t-micro" style="color:var(--sodium);margin-bottom:6px;">Swarm RLCD Consensus Trace</div>
+              <pre class="ps-trace-pre" id="ps-trace-pre"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const stripEl = document.getElementById("ps-protein-strip");
+    const solveBtn = document.getElementById("ps-solve-btn");
+    const stepBtn = document.getElementById("ps-step-btn");
+    const resetCoilBtn = document.getElementById("ps-reset-coil-btn");
+    const resetViewBtn = document.getElementById("ps-reset-view-btn");
+    const viewBtns = Array.from(host.querySelectorAll("[data-psview]"));
+    const threshSlider = document.getElementById("ps-thresh-slider");
+    const threshVal = document.getElementById("ps-thresh-val");
+    const stageTitleEl = document.getElementById("ps-stage-title");
+    const stageSubEl = document.getElementById("ps-stage-sub");
+    const seqStripEl = document.getElementById("ps-seq-strip");
+    const viewportEl = document.getElementById("ps-viewport");
+    const canvas3d = document.getElementById("ps-3d-canvas");
+    const hudCycleEl = document.getElementById("ps-hud-cycle");
+    const hudProbeEl = document.getElementById("ps-hud-probe");
+    const hudBridgesEl = document.getElementById("ps-hud-bridges");
+    const paeCanvas = document.getElementById("ps-pae-canvas");
+    const paePairEl = document.getElementById("ps-pae-pair");
+    const sparkCanvas = document.getElementById("ps-spark-canvas");
+    const sparkMetaEl = document.getElementById("ps-spark-meta");
+    const descEl = document.getElementById("ps-prot-desc");
+    const kpiStripEl = document.getElementById("ps-kpi-strip");
+    const consensusEl = document.getElementById("ps-consensus-summary");
+    const agentsListEl = document.getElementById("ps-agents-list");
+    const tracePreEl = document.getElementById("ps-trace-pre");
+
+    let smoothCycle = psSt.cycle;
+    let lastTickMs = 0;
+    let projectedNodes = [];
+    let isDragging = false;
+    let isViewportHovered = false;
+    let dragStartX = 0, dragStartY = 0;
+    let dragStartYaw = 0, dragStartPitch = 0;
+    let didDragMove = false;
+    let pinnedPaePair = null;
+
+    function getProtein() {
+      return PS_PROTEINS.find(p => p.id === psSt.proteinId) || PS_PROTEINS[0];
+    }
+
+    function renderProteinButtons() {
+      stripEl.innerHTML = PS_PROTEINS.map(p => `
+        <button type="button" class="ps-prot-btn" data-protid="${esc(p.id)}" aria-pressed="${psSt.proteinId === p.id ? "true" : "false"}">
+          <span class="ps-prot-btn-top t-micro">
+            <span>${esc(p.num)}</span>
+            <span class="ps-prot-pdb">${esc(p.pdb)}</span>
+          </span>
+          <span class="ps-prot-name">${esc(p.name)}</span>
+        </button>
+      `).join("");
+
+      stripEl.querySelectorAll(".ps-prot-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          psSt.proteinId = btn.dataset.protid;
+          psSt.hoveredResidue = -1;
+          psSt.pinnedResidue = -1;
+          pinnedPaePair = null;
+          renderProteinButtons();
+          syncAllUI(true);
+        });
+      });
+    }
+
+    function drawPAEMatrix(protein, evalData) {
+      const ctx = paeCanvas.getContext("2d");
+      const size = 196;
+      const N = protein.seq.length;
+      const cell = size / N;
+      ctx.fillStyle = "#0A0A0A";
+      ctx.fillRect(0, 0, size, size);
+
+      for (let i = 0; i < N; i++) {
+        for (let j = 0; j < N; j++) {
+          const d = Math.hypot(
+            evalData.coords[i][0] - evalData.coords[j][0],
+            evalData.coords[i][1] - evalData.coords[j][1],
+            evalData.coords[i][2] - evalData.coords[j][2]
+          );
+          const conf = (evalData.resPLDDT[i] + evalData.resPLDDT[j]) * 0.5;
+          const seqDist = Math.abs(i - j) / N;
+          let pae = 28 * (1 - evalData.ease * 0.72) + seqDist * 14 * (1 - evalData.ease);
+          if (d < 0.72) pae *= 0.25;
+          else if (d < 1.15) pae *= 0.52;
+          if (i === j) pae = 0.8 + (100 - conf) * 0.08;
+          pae *= (1.35 - conf / 150);
+          pae = psClamp(pae, 0.5, 30);
+
+          let fill = "#1A1C22";
+          if (pae < 3.5) fill = "#2370E8";
+          else if (pae < 7.5) fill = "#22C98A";
+          else if (pae < 14) fill = "#F1E58A";
+          else if (pae < 21) fill = "#D873B3";
+          else fill = "#2B181E";
+
+          ctx.fillStyle = fill;
+          ctx.fillRect(Math.floor(i * cell), Math.floor(j * cell), Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+
+      const activeIdx = psSt.pinnedResidue >= 0 ? psSt.pinnedResidue : psSt.hoveredResidue;
+      if (activeIdx >= 0 && activeIdx < N) {
+        const p = (activeIdx + 0.5) * cell;
+        ctx.strokeStyle = "#F3ACF0";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(p, 0); ctx.lineTo(p, size);
+        ctx.moveTo(0, p); ctx.lineTo(size, p);
+        ctx.stroke();
+      }
+    }
+
+    function drawSparkline(protein, evalData) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(220, Math.round(sparkCanvas.clientWidth || 320));
+      const h = 82;
+      if (sparkCanvas.width !== Math.round(w * dpr) || sparkCanvas.height !== Math.round(h * dpr)) {
+        sparkCanvas.width = Math.round(w * dpr);
+        sparkCanvas.height = Math.round(h * dpr);
+      }
+      const ctx = sparkCanvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#101010";
+      ctx.fillRect(0, 0, w, h);
+
+      // Threshold line tau * 100
+      const ty = h - (psSt.threshold * 100 / 100) * (h - 14) - 7;
+      ctx.strokeStyle = "rgba(243, 172, 240, 0.7)";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(0, ty);
+      ctx.lineTo(w, ty);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const N = protein.seq.length;
+      const barW = Math.max(2, (w - 12) / N);
+      const activeIdx = psSt.pinnedResidue >= 0 ? psSt.pinnedResidue : psSt.hoveredResidue;
+
+      for (let i = 0; i < N; i++) {
+        const s = evalData.resPLDDT[i];
+        const bh = (s / 100) * (h - 14);
+        const x = 6 + i * barW;
+        const y = h - 7 - bh;
+        ctx.fillStyle = plddtColor(s);
+        ctx.fillRect(x, y, Math.max(1.5, barW - 1), bh);
+        if (i === activeIdx) {
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(x - 1, 3, Math.max(3, barW), h - 6);
+        }
+      }
+      sparkMetaEl.textContent = `τ gate ${(psSt.threshold * 100).toFixed(0)} · min ${Math.min(...evalData.resPLDDT).toFixed(0)} · max ${Math.max(...evalData.resPLDDT).toFixed(0)}`;
+    }
+
+    function draw3D(protein, evalData) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, Math.round(viewportEl.clientWidth || 640));
+      const h = Math.max(280, Math.round(viewportEl.clientHeight || 400));
+      if (canvas3d.width !== Math.round(w * dpr) || canvas3d.height !== Math.round(h * dpr)) {
+        canvas3d.width = Math.round(w * dpr);
+        canvas3d.height = Math.round(h * dpr);
+      }
+      const ctx = canvas3d.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Subtle architectural grid background
+      ctx.fillStyle = "#0A0A0A";
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(243, 172, 240, 0.08)";
+      ctx.lineWidth = 1;
+      for (let gx = 32; gx < w; gx += 32) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 32; gy < h; gy += 32) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      const cosY = Math.cos(psSt.yaw), sinY = Math.sin(psSt.yaw);
+      const cosX = Math.cos(psSt.pitch), sinX = Math.sin(psSt.pitch);
+      const scalePx = Math.min(w, h) * 0.31 * psSt.zoom;
+      const cx = w * 0.5, cy = h * 0.5;
+
+      function project(pt) {
+        const rx = pt[0] * cosY - pt[2] * sinY;
+        const rz1 = pt[0] * sinY + pt[2] * cosY;
+        const ry = pt[1] * cosX - rz1 * sinX;
+        const rz = pt[1] * sinX + rz1 * cosX;
+        const persp = 4.2 / (4.2 - rz);
+        return {
+          sx: cx + rx * scalePx * persp,
+          sy: cy - ry * scalePx * persp,
+          z: rz,
+          persp
+        };
+      }
+
+      const N = evalData.coords.length;
+      const pts2d = evalData.coords.map(project);
+      projectedNodes = pts2d;
+
+      const selectedAg = PS_AGENTS.find(a => a.id === psSt.selectedAgentId) || null;
+      const agWinStart = selectedAg ? Math.floor(selectedAg.focusWindow[0] * (N - 1)) : -1;
+      const agWinEnd = selectedAg ? Math.ceil(selectedAg.focusWindow[1] * (N - 1)) : -1;
+
+      // Sort peptide backbone bonds back-to-front
+      const segments = [];
+      for (let i = 0; i < N - 1; i++) {
+        segments.push({
+          i,
+          j: i + 1,
+          z: (pts2d[i].z + pts2d[i + 1].z) * 0.5
+        });
+      }
+      segments.sort((a, b) => a.z - b.z);
+
+      for (let k = 0; k < segments.length; k++) {
+        const seg = segments[k];
+        const a = pts2d[seg.i];
+        const b = pts2d[seg.j];
+        const mType = evalData.resMotif[seg.i];
+        let col = plddtColor(evalData.resPLDDT[seg.i]);
+        if (psSt.viewMode === "motif") col = motifColor(mType);
+        else if (psSt.viewMode === "bridges") col = "rgba(255,255,255,0.28)";
+
+        if (selectedAg && seg.i >= agWinStart && seg.i <= agWinEnd) {
+          col = selectedAg.color;
+        }
+
+        const baseW = mType === "helix" ? 6.5 : mType === "sheet" ? 5.2 : 2.6;
+        const lw = baseW * psClamp((a.persp + b.persp) * 0.5, 0.72, 1.45);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = lw;
+        ctx.lineCap = "square";
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+      }
+
+      // Disulfide / coordination bridges
+      if (evalData.ease > 0.35 && protein.bridges) {
+        for (let bi = 0; bi < protein.bridges.length; bi++) {
+          const br = protein.bridges[bi];
+          const ia = psClamp(Math.round(br[0] * (N - 1)), 0, N - 1);
+          const ib = psClamp(Math.round(br[1] * (N - 1)), 0, N - 1);
+          const pa = pts2d[ia];
+          const pb = pts2d[ib];
+          ctx.save();
+          ctx.strokeStyle = psSt.viewMode === "bridges" ? "#F3ACF0" : "rgba(243, 172, 240, 0.78)";
+          ctx.lineWidth = psSt.viewMode === "bridges" ? 2.4 : 1.5;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(pa.sx, pa.sy);
+          ctx.lineTo(pb.sx, pb.sy);
+          ctx.stroke();
+          ctx.restore();
+
+          if (psSt.viewMode === "bridges" || evalData.ease > 0.7) {
+            const mx = (pa.sx + pb.sx) * 0.5;
+            const my = (pa.sy + pb.sy) * 0.5;
+            ctx.fillStyle = "rgba(10, 10, 10, 0.85)";
+            const lbl = br[2];
+            ctx.font = "600 10px Inter, system-ui, sans-serif";
+            const tw = ctx.measureText(lbl).width + 8;
+            ctx.fillRect(mx - tw * 0.5, my - 9, tw, 15);
+            ctx.strokeStyle = "#F3ACF0";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(mx - tw * 0.5, my - 9, tw, 15);
+            ctx.fillStyle = "#F3ACF0";
+            ctx.fillText(lbl, mx - tw * 0.5 + 4, my + 2);
+          }
+        }
+      }
+
+      // C-alpha residue nodes (sorted back-to-front)
+      const nodeOrder = pts2d.map((p, idx) => ({ idx, z: p.z })).sort((a, b) => a.z - b.z);
+      const activeRes = psSt.pinnedResidue >= 0 ? psSt.pinnedResidue : psSt.hoveredResidue;
+
+      for (let k = 0; k < nodeOrder.length; k++) {
+        const idx = nodeOrder[k].idx;
+        const p = pts2d[idx];
+        const mType = evalData.resMotif[idx];
+        let col = plddtColor(evalData.resPLDDT[idx]);
+        if (psSt.viewMode === "motif") col = motifColor(mType);
+        if (selectedAg && idx >= agWinStart && idx <= agWinEnd) col = selectedAg.color;
+
+        const r = (idx === activeRes ? 6.0 : mType === "loop" ? 2.6 : 3.3) * psClamp(p.persp, 0.75, 1.4);
+        ctx.fillStyle = col;
+        ctx.fillRect(p.sx - r, p.sy - r, r * 2, r * 2);
+
+        if (idx === activeRes) {
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(p.sx - r - 3, p.sy - r - 3, (r + 3) * 2, (r + 3) * 2);
+        }
+      }
+
+      // N-terminus and C-terminus square markers
+      if (N > 1) {
+        const pN = pts2d[0], pC = pts2d[N - 1];
+        ctx.font = "700 10px ui-monospace, monospace";
+        ctx.fillStyle = "#22C98A";
+        ctx.fillText("N-term", pN.sx + 7, pN.sy - 6);
+        ctx.fillStyle = "#F3ACF0";
+        ctx.fillText("C-term", pC.sx + 7, pC.sy + 10);
+      }
+    }
+
+    function renderSequenceStrip(protein, evalData) {
+      const N = protein.seq.length;
+      const activeIdx = psSt.pinnedResidue >= 0 ? psSt.pinnedResidue : psSt.hoveredResidue;
+      seqStripEl.innerHTML = protein.seq.split("").map((aa, i) => {
+        const c = plddtColor(evalData.resPLDDT[i]);
+        const txt = (c === "#F1E58A" || c === "#22C98A") ? "#0A0A0A" : "#FFFFFF";
+        return `<span class="ps-res-cell${i === activeIdx ? " is-active" : ""}" data-resi="${i}" style="background:${c};color:${txt};" title="Res ${i + 1} (${aa}) · pLDDT ${evalData.resPLDDT[i].toFixed(1)}">${esc(aa)}</span>`;
+      }).join("");
+
+      seqStripEl.querySelectorAll(".ps-res-cell").forEach(el => {
+        el.addEventListener("mouseenter", () => {
+          psSt.hoveredResidue = parseInt(el.dataset.resi, 10);
+          renderProbeHUD(protein, evalData);
+          drawPAEMatrix(protein, evalData);
+          drawSparkline(protein, evalData);
+          draw3D(protein, evalData);
+        });
+        el.addEventListener("click", () => {
+          const ri = parseInt(el.dataset.resi, 10);
+          psSt.pinnedResidue = psSt.pinnedResidue === ri ? -1 : ri;
+          syncAllUI(false);
+        });
+      });
+    }
+
+    function renderProbeHUD(protein, evalData) {
+      const idx = psSt.pinnedResidue >= 0 ? psSt.pinnedResidue : psSt.hoveredResidue;
+      if (idx >= 0 && idx < protein.seq.length) {
+        const aa = protein.seq[idx];
+        const sc = evalData.resPLDDT[idx];
+        const mType = residueMotifCode(evalData.resMotif[idx]);
+        const frac = idx / Math.max(1, protein.seq.length - 1);
+        const owner = PS_AGENTS.find(a => frac >= a.focusWindow[0] && frac <= a.focusWindow[1]) || PS_AGENTS[0];
+        hudProbeEl.textContent = `Res ${idx + 1} ${aa} · ${mType} · pLDDT ${sc.toFixed(1)} · ${owner.name}`;
+      } else if (pinnedPaePair) {
+        hudProbeEl.textContent = `PAE Pair (${pinnedPaePair[0] + 1}, ${pinnedPaePair[1] + 1}) inspected`;
+      } else {
+        hudProbeEl.textContent = "Drag to orbit · Scroll to zoom · Click residue";
+      }
+    }
+
+    function renderSwarmColumn(protein, evalData) {
+      kpiStripEl.innerHTML = `
+        <div class="ps-kpi-cell">
+          <span class="ps-kpi-lbl t-micro">Mean pLDDT</span>
+          <span class="ps-kpi-val">${evalData.meanPLDDT.toFixed(1)}</span>
+        </div>
+        <div class="ps-kpi-cell">
+          <span class="ps-kpi-lbl t-micro">TM-Score</span>
+          <span class="ps-kpi-val">${evalData.tmScore.toFixed(2)}</span>
+        </div>
+        <div class="ps-kpi-cell">
+          <span class="ps-kpi-lbl t-micro">RMSD</span>
+          <span class="ps-kpi-val">${evalData.rmsd.toFixed(2)} Å</span>
+        </div>
+        <div class="ps-kpi-cell">
+          <span class="ps-kpi-lbl t-micro">Fold ΔG</span>
+          <span class="ps-kpi-val">${evalData.deltaG >= 0 ? "+" : ""}${evalData.deltaG.toFixed(1)}</span>
+        </div>
+      `;
+
+      consensusEl.textContent = `Consensus ${evalData.lockedCount}/10 · ${evalData.sys2Count} System-2`;
+
+      agentsListEl.innerHTML = evalData.agentResults.map(r => {
+        const badgeCls = r.status === "LOCKED" ? "is-lock" : r.status === "SYSTEM-2" ? "is-sys2" : "is-eval";
+        const isSel = psSt.selectedAgentId === r.agent.id;
+        return `
+          <button type="button" class="ps-agent-btn" data-agentid="${esc(r.agent.id)}" aria-pressed="${isSel ? "true" : "false"}">
+            <span class="ps-agent-head">
+              <span class="ps-agent-name">
+                <span class="ps-agent-dot" style="background:${esc(r.agent.color)};"></span>
+                ${esc(r.agent.name)}
+              </span>
+              <span class="ps-agent-state ${badgeCls}">${esc(r.status)} ${r.p.toFixed(2)}</span>
+            </span>
+            <span class="ps-agent-role">${esc(r.agent.role)}</span>
+            <span class="ps-agent-meta t-micro">
+              <span>${esc(r.agent.primitive)} · res ${r.iStart + 1}–${r.iEnd + 1}</span>
+              <span>${esc(r.agent.actionLabel)}</span>
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      agentsListEl.querySelectorAll(".ps-agent-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const aid = btn.dataset.agentid;
+          psSt.selectedAgentId = psSt.selectedAgentId === aid ? null : aid;
+          syncAllUI(false);
+        });
+      });
+
+      const focused = psSt.selectedAgentId ? evalData.agentResults.find(r => r.agent.id === psSt.selectedAgentId) : null;
+      const tracePayload = focused
+        ? {
+            target: `${protein.name} (${protein.pdb})`,
+            cycle: `${evalData.cycle}/8 (${evalData.phaseLabel})`,
+            agent: focused.agent.name,
+            primitive: focused.agent.primitive,
+            action: focused.agent.actionLabel,
+            residueWindow: `${focused.iStart + 1}..${focused.iEnd + 1}`,
+            windowPLDDT: Number(focused.winPLDDT.toFixed(1)),
+            calibrated_p: focused.p,
+            threshold_tau: psSt.threshold,
+            gate_outcome: focused.status,
+            bridges: protein.bridges.map(b => b[2])
+          }
+        : {
+            target: `${protein.name} (${protein.pdb})`,
+            foldType: protein.foldType,
+            cycle: `${evalData.cycle}/8 — ${evalData.phaseLabel}`,
+            swarmConsensus: `${evalData.lockedCount}/10 LOCKED`,
+            system2Escalations: evalData.agentResults.filter(r => r.status === "SYSTEM-2").map(r => r.agent.name),
+            topLockAgent: evalData.agentResults.slice().sort((a, b) => b.p - a.p)[0].agent.name,
+            meanPLDDT: Number(evalData.meanPLDDT.toFixed(1)),
+            tmScore: Number(evalData.tmScore.toFixed(3)),
+            rmsdAngstrom: Number(evalData.rmsd.toFixed(2))
+          };
+      tracePreEl.textContent = JSON.stringify(tracePayload, null, 2);
+    }
+
+    function syncAllUI(rebuildSeq) {
+      const protein = getProtein();
+      const evalData = evaluateSwarm(protein, smoothCycle, psSt.threshold);
+
+      stageTitleEl.textContent = `${protein.num} ${protein.name} (${protein.pdb})`;
+      stageSubEl.textContent = `${protein.length} aa · ${protein.organism} · ${protein.foldType}`;
+      hudCycleEl.textContent = `CYCLE ${evalData.cycle}/8 · ${evalData.phaseLabel.toUpperCase()}`;
+      hudBridgesEl.textContent = `${protein.bridges.length} locks: ${protein.bridges.map(b => b[2]).join(" · ")}`;
+      descEl.textContent = protein.desc;
+      threshVal.textContent = psSt.threshold.toFixed(2);
+      solveBtn.textContent = psSt.playing ? "Pause" : (psSt.cycle >= 8 ? "Replay Fold" : "Solve Fold");
+
+      viewBtns.forEach(b => {
+        b.setAttribute("aria-pressed", b.dataset.psview === psSt.viewMode ? "true" : "false");
+      });
+
+      if (rebuildSeq) {
+        renderSequenceStrip(protein, evalData);
+      } else {
+        const cells = seqStripEl.querySelectorAll(".ps-res-cell");
+        const activeIdx = psSt.pinnedResidue >= 0 ? psSt.pinnedResidue : psSt.hoveredResidue;
+        cells.forEach((cell, i) => {
+          const c = plddtColor(evalData.resPLDDT[i]);
+          const txt = (c === "#F1E58A" || c === "#22C98A") ? "#0A0A0A" : "#FFFFFF";
+          cell.style.background = c;
+          cell.style.color = txt;
+          cell.classList.toggle("is-active", i === activeIdx);
+        });
+      }
+
+      renderProbeHUD(protein, evalData);
+      drawPAEMatrix(protein, evalData);
+      drawSparkline(protein, evalData);
+      draw3D(protein, evalData);
+      renderSwarmColumn(protein, evalData);
+    }
+
+    // Toolbar controls
+    solveBtn.addEventListener("click", () => {
+      if (psSt.playing) {
+        psSt.playing = false;
+      } else {
+        if (psSt.cycle >= 8) {
+          psSt.cycle = 0;
+          smoothCycle = 0;
+        }
+        psSt.playing = true;
+        lastTickMs = 0;
+      }
+      syncAllUI(false);
+    });
+
+    stepBtn.addEventListener("click", () => {
+      psSt.playing = false;
+      psSt.cycle = psSt.cycle >= 8 ? 0 : psSt.cycle + 1;
+      smoothCycle = psSt.cycle;
+      syncAllUI(false);
+    });
+
+    resetCoilBtn.addEventListener("click", () => {
+      psSt.playing = false;
+      psSt.cycle = 0;
+      smoothCycle = 0;
+      syncAllUI(false);
+    });
+
+    resetViewBtn.addEventListener("click", () => {
+      psSt.yaw = 0.45;
+      psSt.pitch = 0.32;
+      psSt.zoom = 1.0;
+      psSt.pinnedResidue = -1;
+      psSt.selectedAgentId = null;
+      syncAllUI(false);
+    });
+
+    viewBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        psSt.viewMode = btn.dataset.psview;
+        syncAllUI(false);
+      });
+    });
+
+    threshSlider.addEventListener("input", () => {
+      psSt.threshold = parseFloat(threshSlider.value);
+      syncAllUI(false);
+    });
+
+    // 3D viewport orbit, zoom & residue picking
+    canvas3d.addEventListener("pointerdown", e => {
+      isDragging = true;
+      didDragMove = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragStartYaw = psSt.yaw;
+      dragStartPitch = psSt.pitch;
+      canvas3d.setPointerCapture(e.pointerId);
+    });
+
+    canvas3d.addEventListener("pointermove", e => {
+      if (isDragging) {
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (Math.hypot(dx, dy) > 3) didDragMove = true;
+        psSt.yaw = dragStartYaw + dx * 0.008;
+        psSt.pitch = psClamp(dragStartPitch + dy * 0.008, -1.35, 1.35);
+        const protein = getProtein();
+        draw3D(protein, evaluateSwarm(protein, smoothCycle, psSt.threshold));
+        return;
+      }
+      const rect = canvas3d.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      let best = -1, bestD = 16;
+      for (let i = 0; i < projectedNodes.length; i++) {
+        const d = Math.hypot(projectedNodes[i].sx - mx, projectedNodes[i].sy - my);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      if (best !== psSt.hoveredResidue) {
+        psSt.hoveredResidue = best;
+        const protein = getProtein();
+        const evalData = evaluateSwarm(protein, smoothCycle, psSt.threshold);
+        renderProbeHUD(protein, evalData);
+        drawPAEMatrix(protein, evalData);
+        drawSparkline(protein, evalData);
+        draw3D(protein, evalData);
+      }
+    });
+
+    canvas3d.addEventListener("pointerup", e => {
+      if (!didDragMove && psSt.hoveredResidue >= 0) {
+        psSt.pinnedResidue = psSt.pinnedResidue === psSt.hoveredResidue ? -1 : psSt.hoveredResidue;
+        syncAllUI(false);
+      }
+      isDragging = false;
+      try { canvas3d.releasePointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    viewportEl.addEventListener("mouseenter", () => { isViewportHovered = true; });
+    viewportEl.addEventListener("mouseleave", () => {
+      isViewportHovered = false;
+      if (psSt.hoveredResidue !== -1) {
+        psSt.hoveredResidue = -1;
+        syncAllUI(false);
+      }
+    });
+
+    canvas3d.addEventListener("wheel", e => {
+      e.preventDefault();
+      psSt.zoom = psClamp(psSt.zoom - e.deltaY * 0.0009, 0.55, 2.0);
+      const protein = getProtein();
+      draw3D(protein, evaluateSwarm(protein, smoothCycle, psSt.threshold));
+    }, { passive: false });
+
+    // PAE click-to-inspect residue pair
+    paeCanvas.addEventListener("click", e => {
+      const protein = getProtein();
+      const rect = paeCanvas.getBoundingClientRect();
+      const rx = psClamp(Math.floor(((e.clientX - rect.left) / rect.width) * protein.seq.length), 0, protein.seq.length - 1);
+      const ry = psClamp(Math.floor(((e.clientY - rect.top) / rect.height) * protein.seq.length), 0, protein.seq.length - 1);
+      pinnedPaePair = [rx, ry];
+      psSt.pinnedResidue = rx;
+      paePairEl.textContent = `Res (${rx + 1}, ${ry + 1})`;
+      syncAllUI(false);
+    });
+
+    // Motion / Fold animation loop via shared rAF scheduler
+    function tickSwarm(now) {
+      if (!lastTickMs) lastTickMs = now;
+      const dt = Math.min(0.05, (now - lastTickMs) / 1000);
+      lastTickMs = now;
+
+      let dirty = false;
+      if (psSt.playing) {
+        smoothCycle = Math.min(8, smoothCycle + dt * 2.1);
+        const nextCycle = Math.round(smoothCycle);
+        const crossedCycle = nextCycle !== psSt.cycle;
+        psSt.cycle = nextCycle;
+        if (smoothCycle >= 8) {
+          smoothCycle = 8;
+          psSt.cycle = 8;
+          psSt.playing = false;
+        }
+        if (crossedCycle || !psSt.playing) {
+          syncAllUI(false);
+        } else {
+          const protein = getProtein();
+          const evalData = evaluateSwarm(protein, smoothCycle, psSt.threshold);
+          draw3D(protein, evalData);
+          drawPAEMatrix(protein, evalData);
+          drawSparkline(protein, evalData);
+          hudCycleEl.textContent = `CYCLE ${evalData.cycle}/8 · ${evalData.phaseLabel.toUpperCase()}`;
+        }
+        dirty = true;
+      }
+
+      if (state.motionOn && !isDragging && !isViewportHovered) {
+        psSt.yaw += dt * 0.24;
+        if (!dirty) {
+          const protein = getProtein();
+          draw3D(protein, evaluateSwarm(protein, smoothCycle, psSt.threshold));
+        }
+      }
+    }
+
+    const onResize = () => {
+      const protein = getProtein();
+      const evalData = evaluateSwarm(protein, smoothCycle, psSt.threshold);
+      draw3D(protein, evalData);
+      drawSparkline(protein, evalData);
+    };
+
+    window.addEventListener("resize", onResize);
+    motion.add(tickSwarm);
+    state.routeCleanup.push(() => {
+      motion.remove(tickSwarm);
+      window.removeEventListener("resize", onResize);
+    });
+
+    renderProteinButtons();
+    syncAllUI(true);
   }
 
   // L7 Poster Wall (Ref C)
@@ -7905,9 +9907,17 @@ const APP = (() => {
       window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
     });
 
-    const ro = new ResizeObserver(drawEditor);
+    let badgeRaf = 0;
+    const ro = new ResizeObserver(() => {
+      if (badgeRaf) window.cancelAnimationFrame(badgeRaf);
+      badgeRaf = window.requestAnimationFrame(() => {
+        badgeRaf = 0;
+        drawEditor();
+      });
+    });
     ro.observe(canvas);
     state.routeCleanup.push(() => {
+      if (badgeRaf) window.cancelAnimationFrame(badgeRaf);
       ro.disconnect();
       document.removeEventListener("keydown", onKeyUndo);
     });
@@ -7942,6 +9952,9 @@ const APP = (() => {
   function parseRoute(hash) {
     const clean = (hash || "#/").replace(/^#/, "");
     if (clean === "" || clean === "/") return { view: "home", key: "home" };
+    if (clean === "protein-swarm" || clean === "/protein-swarm") {
+      return { view: "home", scrollTo: "protein-swarm", key: "home:protein-swarm" };
+    }
     const parts = clean.split("/").filter(Boolean);
     if ((parts[0] === "pipeline" || parts[0] === "schedule") && parts.length === 1) return { view: "pipeline", key: "pipeline" };
     if ((parts[0] === "models" || parts[0] === "speakers") && parts.length === 1) return { view: "models", key: "models" };
@@ -7955,15 +9968,17 @@ const APP = (() => {
   }
 
   function updateActiveNav(route) {
-    const mapHref = {
-      pipeline: "#/pipeline",
-      models: "#/models",
-      model: "#/models",
-      benchmarks: "#/benchmarks",
-      architecture: "#/architecture",
-      deploy: "#/deploy",
-      schema: "#/schema"
-    }[route.view] || "";
+    const mapHref = route.scrollTo === "protein-swarm"
+      ? "#/protein-swarm"
+      : ({
+          pipeline: "#/pipeline",
+          models: "#/models",
+          model: "#/models",
+          benchmarks: "#/benchmarks",
+          architecture: "#/architecture",
+          deploy: "#/deploy",
+          schema: "#/schema"
+        }[route.view] || "");
     document.querySelectorAll("#header-nav a, #menu-nav a").forEach(a => {
       if (a.getAttribute("href") === mapHref) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -7995,10 +10010,15 @@ const APP = (() => {
       updateActiveNav(route);
       setupObservers();
 
-      if (state.scrollAfterRoute) {
-        const target = document.getElementById(state.scrollAfterRoute);
-        state.scrollAfterRoute = null;
-        if (target) target.scrollIntoView({ behavior: state.motionOn ? "smooth" : "auto" });
+      const scrollTargetId = route.scrollTo || state.scrollAfterRoute;
+      state.scrollAfterRoute = null;
+      if (scrollTargetId) {
+        const target = document.getElementById(scrollTargetId);
+        if (target) {
+          window.requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: state.motionOn ? "smooth" : "auto" });
+          });
+        }
       } else if (!(route.view === "benchmarks" && route.param)) {
         window.scrollTo(0, 0);
       }
@@ -8022,6 +10042,17 @@ const APP = (() => {
 
     window.addEventListener("hashchange", () => {
       const next = parseRoute(window.location.hash);
+      if (next.view === "home" && currentRouteKey && currentRouteKey.startsWith("home")) {
+        currentRouteKey = next.key;
+        updateActiveNav(next);
+        if (next.scrollTo) {
+          const target = document.getElementById(next.scrollTo);
+          if (target) target.scrollIntoView({ behavior: state.motionOn ? "smooth" : "auto" });
+        } else {
+          window.scrollTo({ top: 0, behavior: state.motionOn ? "smooth" : "auto" });
+        }
+        return;
+      }
       if (next.key === currentRouteKey) return;
       currentRouteKey = next.key;
       mountRoute(next, false);
