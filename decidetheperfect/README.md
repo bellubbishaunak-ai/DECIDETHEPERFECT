@@ -9,6 +9,7 @@
 [![Primitives](https://img.shields.io/badge/Primitives-Choice%20%C2%B7%20Score%20%C2%B7%20Noul-22C98A?style=flat-square&labelColor=0A0A0A)](#decision-primitives)
 [![Models](https://img.shields.io/badge/Models-10%20Calibrated%20Cores-D873B3?style=flat-square&labelColor=0A0A0A)](#the-10-rlcd-model-suite)
 [![Protein Swarm](https://img.shields.io/badge/Swarm-10%20Proteins%20x%2010%20Agents-F1E58A?style=flat-square&labelColor=0A0A0A)](#protein-folding-swarm)
+[![Chess Arena](https://img.shields.io/badge/Chess-Pure%20RLCD%2010--Swarm-22C98A?style=flat-square&labelColor=0A0A0A)](#pure-rlcd-10-swarm-chess-arena-game-development)
 [![Author](https://img.shields.io/badge/Created%20By-Shaunak%20Bellubbi-FFFFFF?style=flat-square&labelColor=0A0A0A)](#website--author-info)
 
 </div>
@@ -139,6 +140,27 @@ Inspired by Google DeepMind's **AlphaFold**, the **Protein Folding Swarm** secti
 
 ---
 
+## Pure RLCD 10-Swarm Chess Arena (Game Development)
+
+<img src="assets/chess-swarm.png" alt="DecidethePerfect Pure RLCD 10-Swarm Chess Arena Diagram" width="100%" />
+
+Accessible from the top menu under **Chess** (`#/chess`), this is a complete playable chess game built **100% without neural networks**. Every move—whether you are playing against the AI or watching **Live Simulation** play both sides automatically—is decided by **10 specialized RLCD agents** working together as a team.
+
+### Two Ways to Use It (Play or Watch)
+
+- **Play vs RLCD**: Click any of your pieces to see legal squares (blue dots for moves, coral boxes for captures) and play White or Black with full chess rules—castling, *en passant*, pawn promotion, checkmate, stalemate, 50-move rule, threefold repetition, undo, and a live move log.
+- **Live Simulation (`Run Sim` / `Step Move`)**: Watch both sides play full chess automatically, predicting the next move with a green arrow on the board before playing it. You can pause, change simulation speed (`180ms` / `420ms` / `850ms`), step one move at a time, or click any piece to take control mid-game.
+
+### How the Chess AI Thinks (In Plain Words, Zero Neural Networks)
+
+Instead of hiding decisions inside a black-box neural network, the engine judges every board position using **3 simple, transparent steps**:
+
+1. **Scores 12 Clear Chess Instincts**: On each possible move, the engine checks 12 understandable things: *Piece Value (Material)*, *Good Square Placement*, *Center Control*, *Piece Activity*, *King Safety*, *Pawn Structure*, *Bishop/Rook Coordination*, *Safe Captures*, *Checks & Forks*, *Development Tempo*, *Trap Avoidance*, and *Endgame King Power*. Each instinct has a learned weight `W`. Multiplying and adding them gives the board score—so you can literally inspect why the AI liked a move.
+2. **All 10 RLCD Agents Vote Together**: Every one of the 10 models checks a different question—`RLCD-Jev-7B` ranks all legal moves with calibrated probabilities, `RLCD-Score-Pro` grades board quality (`1–5`), `RLCD-Rank-Pair` prioritizes good captures, `RLCD-Edge-500M` spots undefended pieces, `RLCD-Noul-Gate` blocks obvious blunders, `RLCD-Guard-v2` checks the opponent's strongest reply, and **`RLCD-Cascade`** looks 2–3 moves ahead (+ capture chains) whenever confidence is below your **Gate `tau`** slider so it catches forks, traps, and forced checkmates.
+3. **Learns From Real Games (`Train 15 RLCD`)**: Whenever you press **`Train 15 RLCD`** (or let simulated games finish), the engine reviews which moves actually helped win or draw. It nudges the 12 weights upward on winning patterns (**TD reinforcement**) and tunes its confidence temperature **`T`** so its predicted percentages stay honest (**Brier score & ECE calibration**)—all saved cleanly in your browser.
+
+---
+
 ## Website & Author Info
 
 | Field | Details |
@@ -156,6 +178,7 @@ Inspired by Google DeepMind's **AlphaFold**, the **Protein Folding Swarm** secti
 - **`#/pipeline`**: 3-stage interactive CSS grid timeline & tabular execution trace across Core Lane A and Edge Lane B, with custom stack builder and `.json` manifest export.
 - **`#/models` & `#/models/:id`**: All 10 RLCD models rendered with 32×32 interactive pixel-grid emblems and a live quantization scrubber (`2-bit` to `FP16`).
 - **`#/protein-swarm` (or `(Swarm)` in nav)**: Interactive AlphaFold-inspired 3D protein folding canvas, 2D PAE contact heatmap, per-residue pLDDT strip, and live 10-agent RLCD swarm consensus engine across all 10 protein structures.
+- **`#/chess` (or `Chess` in nav)**: Full legal chess game played against all 10 RLCD swarm agents using pure calibrated RLCD scores, Alpha-Beta + Quiescence search, 16×16 pixel chess pieces, and an in-browser TD + Brier self-play trainer (zero neural networks).
 - **`#/benchmarks` & `#/benchmarks/:id`**: Full-text searchable, sortable table of 18 RLCD calibration benchmarks and trace specs.
 - **`#/architecture`**: Interactive clickable floorplan blueprint of the RLCD Core Engine modules and System-2 escalation bus.
 - **`#/deploy`**: Live 640-cell cluster capacity grid, interactive node allocator, and engineering FAQ.
@@ -177,6 +200,8 @@ decidetheperfect/
 ├── assets/
 │   ├── banner.png                      # Sodium/Ink bitmap pixel wordmark hero banner (2400x680)
 │   ├── banner.svg                      # Vector source for hero banner
+│   ├── chess-swarm.png                 # Pure RLCD 10-swarm chess & simulation diagram (2400x880)
+│   ├── chess-swarm.svg                 # Vector source for chess swarm diagram
 │   ├── primitives-matrix.png           # Four primitive pixel weave panels (2400x520)
 │   ├── primitives-matrix.svg           # Vector source for primitive matrix
 │   ├── protein-swarm.png               # AlphaFold-style 10-agent protein folding diagram (2400x880)

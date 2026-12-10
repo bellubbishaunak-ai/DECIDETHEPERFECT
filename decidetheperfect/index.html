@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DecidethePerfect — RLCD System-One Decision Models</title>
 <meta name="description" content="DecidethePerfect — System-One RLCD decision models for Choice, Score, Noul, and type-safe systems.">
 <meta property="og:title" content="DecidethePerfect — RLCD System-One Decision Models">
@@ -429,7 +430,7 @@ button {
     display: flex;
     grid-column: 4 / 11;
     align-items: center;
-    gap: var(--s3);
+    gap: clamp(10px, 1.35vw, 24px);
     flex-wrap: nowrap;
   }
   .header-actions-desktop {
@@ -3149,6 +3150,584 @@ dialog.raster-dialog::backdrop {
   font-variant-numeric: tabular-nums;
 }
 
+/* Pure RLCD 10-Swarm Chess Arena */
+.ch-wrap {
+  margin-top: var(--s5);
+}
+
+.ch-stage {
+  grid-column: 1 / -1;
+  border: 1px solid var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.ch-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s3);
+  padding: var(--s3) var(--s4);
+  background-color: #141414;
+  border-bottom: 1px solid rgba(243, 172, 240, 0.45);
+}
+
+.ch-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid rgba(243, 172, 240, 0.65);
+  background-color: #0A0A0A;
+  color: var(--paper);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.ch-btn:hover:not(:disabled) {
+  border-color: var(--sodium);
+  background-color: rgba(243, 172, 240, 0.14);
+}
+
+.ch-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  .ch-btn {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+}
+
+.ch-btn.is-primary {
+  background-color: var(--sodium);
+  color: var(--ink);
+  border-color: var(--sodium);
+}
+
+.ch-btn.is-primary:hover:not(:disabled) {
+  background-color: var(--paper);
+  border-color: var(--paper);
+}
+
+.ch-btn.is-train {
+  background-color: var(--mint);
+  color: var(--ink);
+  border-color: var(--mint);
+}
+
+.ch-btn.is-train:hover:not(:disabled) {
+  background-color: #46e0a5;
+  border-color: #46e0a5;
+}
+
+.ch-btn[aria-pressed="true"] {
+  background-color: var(--blue);
+  color: var(--paper);
+  border-color: var(--blue);
+}
+
+.ch-slider-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--paper);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-slider {
+  accent-color: var(--sodium);
+  width: 96px;
+  cursor: pointer;
+}
+
+.ch-main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1080px) {
+  .ch-main-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+.ch-board-col {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s4);
+  gap: var(--s3);
+  border-bottom: 1px solid rgba(243, 172, 240, 0.45);
+  background-color: #0D0D0F;
+}
+
+@media (min-width: 1080px) {
+  .ch-board-col {
+    border-bottom: 0;
+    border-right: 1px solid rgba(243, 172, 240, 0.45);
+  }
+}
+
+.ch-player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(243, 172, 240, 0.35);
+  background-color: #141418;
+  min-height: 40px;
+}
+
+.ch-player-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.ch-turn-pip {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border: 1px solid var(--paper);
+  background-color: transparent;
+}
+
+.ch-turn-pip.is-active {
+  background-color: var(--mint);
+  border-color: var(--mint);
+}
+
+.ch-turn-pip.is-think {
+  background-color: var(--sodium);
+  border-color: var(--sodium);
+}
+
+.ch-captured-tray {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--sodium);
+}
+
+.ch-cap-mini {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+}
+
+.ch-mat-adv {
+  padding: 1px 6px;
+  background-color: rgba(243, 172, 240, 0.16);
+  border: 1px solid rgba(243, 172, 240, 0.5);
+  color: var(--sodium);
+  font-weight: 600;
+  font-size: 0.7rem;
+  margin-left: 6px;
+}
+
+.ch-board-shell {
+  position: relative;
+  width: 100%;
+  max-width: 528px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  border: 2px solid var(--sodium);
+  background-color: #0A0A0A;
+  user-select: none;
+}
+
+.ch-board-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  width: 100%;
+  height: 100%;
+}
+
+.ch-sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 110ms ease;
+}
+
+.ch-sq.is-light {
+  background-color: #F4EDF4;
+  color: var(--ink);
+}
+
+.ch-sq.is-dark {
+  background-color: #26222E;
+  color: var(--paper);
+}
+
+.ch-sq.is-last-from {
+  box-shadow: inset 0 0 0 3px rgba(35, 112, 232, 0.72);
+}
+
+.ch-sq.is-last-to {
+  background-color: #E7DB6F;
+}
+
+.ch-sq.is-dark.is-last-to {
+  background-color: #6B6128;
+}
+
+.ch-sq.is-selected {
+  background-color: #2370E8 !important;
+}
+
+.ch-sq.is-check {
+  background-color: #FF5A5A !important;
+}
+
+.ch-sq:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: -2px;
+  z-index: 3;
+}
+
+.ch-coord-rank {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.ch-coord-file {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.ch-piece-svg {
+  width: 78%;
+  height: 78%;
+  display: block;
+  pointer-events: none;
+  shape-rendering: crispEdges;
+}
+
+.ch-legal-dot {
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  background-color: var(--blue);
+  border: 1px solid var(--paper);
+  pointer-events: none;
+}
+
+.ch-legal-cap {
+  position: absolute;
+  inset: 3px;
+  border: 3px solid var(--coral);
+  pointer-events: none;
+}
+
+.ch-sq.is-pred-from {
+  box-shadow: inset 0 0 0 2px rgba(34, 201, 138, 0.85);
+}
+
+.ch-sq.is-pred-to {
+  box-shadow: inset 0 0 0 3px var(--mint);
+}
+
+.ch-arrow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ch-overlay-box {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 10, 10, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  z-index: 8;
+  text-align: center;
+}
+
+.ch-overlay-box[hidden] {
+  display: none !important;
+}
+
+.ch-promo-row {
+  display: grid;
+  grid-template-columns: repeat(4, 62px);
+  gap: 8px;
+}
+
+.ch-promo-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--sodium);
+  background-color: #16161C;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.ch-promo-btn:hover {
+  background-color: var(--sodium);
+  color: var(--ink);
+}
+
+.ch-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: #141418;
+  border: 1px solid rgba(243, 172, 240, 0.35);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-side-col {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s4);
+  gap: var(--s3);
+  min-width: 0;
+  background-color: #0A0A0A;
+}
+
+.ch-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background-color: rgba(243, 172, 240, 0.45);
+  border: 1px solid rgba(243, 172, 240, 0.65);
+}
+
+@media (min-width: 560px) {
+  .ch-kpi-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ch-kpi-cell {
+  background-color: #111115;
+  padding: 9px 11px;
+}
+
+.ch-kpi-lbl {
+  color: var(--sodium);
+  display: block;
+  margin-bottom: 3px;
+}
+
+.ch-kpi-val {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--sodium);
+}
+
+.ch-cands-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border: 1px solid rgba(243, 172, 240, 0.35);
+  padding: 10px;
+  background-color: #111115;
+}
+
+.ch-cand-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 54px 66px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-cand-san {
+  font-weight: 700;
+  color: var(--paper);
+}
+
+.ch-cand-bar-wrap {
+  height: 10px;
+  background-color: #202026;
+  border: 1px solid rgba(243, 172, 240, 0.25);
+  position: relative;
+}
+
+.ch-cand-bar {
+  height: 100%;
+  background-color: var(--sodium);
+}
+
+.ch-cand-row.is-best .ch-cand-bar {
+  background-color: var(--mint);
+}
+
+.ch-agents-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+@media (min-width: 560px) {
+  .ch-agents-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ch-agent-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 9px;
+  border: 1px solid rgba(243, 172, 240, 0.32);
+  background-color: #121216;
+  color: var(--paper);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ch-agent-btn:hover {
+  border-color: var(--sodium);
+  background-color: #1A1A20;
+}
+
+.ch-agent-btn[aria-pressed="true"] {
+  border-color: var(--sodium);
+  background-color: rgba(243, 172, 240, 0.16);
+  outline: 1px solid var(--sodium);
+}
+
+.ch-weight-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
+  padding: 10px;
+  border: 1px solid rgba(243, 172, 240, 0.35);
+  background-color: #111115;
+}
+
+@media (min-width: 600px) {
+  .ch-weight-bars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ch-w-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-w-track {
+  height: 5px;
+  background-color: #202026;
+}
+
+.ch-w-fill {
+  height: 100%;
+  background-color: var(--blue);
+}
+
+.ch-bottom-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s3);
+}
+
+@media (min-width: 600px) {
+  .ch-bottom-split {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+.ch-movelog {
+  padding: 10px;
+  background-color: #121216;
+  border: 1px solid rgba(243, 172, 240, 0.4);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  height: 132px;
+  overflow-y: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+}
+
+.ch-trace-pre {
+  margin: 0;
+  padding: 10px;
+  background-color: #121216;
+  border: 1px solid rgba(243, 172, 240, 0.4);
+  color: var(--paper);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  height: 132px;
+  overflow: auto;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}
+
 /* 404 */
 .notfound-bitmap {
   display: block;
@@ -3237,6 +3816,7 @@ const DATA = {
     { label: "Pipeline", href: "#/pipeline" },
     { label: "Models", href: "#/models" },
     { label: "Swarm", href: "#/protein-swarm" },
+    { label: "Chess", href: "#/chess" },
     { label: "Benchmarks", href: "#/benchmarks" },
     { label: "Architecture", href: "#/architecture" },
     { label: "Deploy", href: "#/deploy" },
@@ -4367,7 +4947,21 @@ const APP = (() => {
     return rows;
   }
 
-  // Application state
+  // Application state (strictly validated against allowlists and plain-object shapes)
+  function storagePick(key, defaults, allowedKeys) {
+    const raw = storageGet(key, null);
+    const out = Object.assign({}, defaults);
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      for (let i = 0; i < allowedKeys.length; i++) {
+        const k = allowedKeys[i];
+        if (Object.prototype.hasOwnProperty.call(raw, k)) {
+          out[k] = raw[k];
+        }
+      }
+    }
+    return out;
+  }
+
   const prefersReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const savedMotion = storageGet("decidetheperfect.motion", null);
   const initialMotion = savedMotion === null ? !prefersReduce : Boolean(savedMotion);
@@ -4375,9 +4969,10 @@ const APP = (() => {
   const state = {
     motionOn: initialMotion,
     agenda: storageGet("decidetheperfect.agenda", []),
-    filters: Object.assign(
+    filters: storagePick(
+      "decidetheperfect.filters",
       { day: "d1", tracks: [], agendaOnly: false, view: "timeline" },
-      storageGet("decidetheperfect.filters", {})
+      ["day", "tracks", "agendaOnly", "view"]
     ),
     speakersFilter: { tracks: [], sort: "az" },
     talksFilter: { query: "", types: [], tracks: [], sortCol: "id", sortDir: "asc", openId: null },
@@ -4407,22 +5002,36 @@ const APP = (() => {
       pitch: 0.32,
       zoom: 1.0
     },
-    badge: Object.assign(
+    chessRlcd: {
+      humanSide: "w",
+      threshold: 0.90,
+      searchDepth: 2,
+      selectedAgentId: null
+    },
+    badge: storagePick(
+      "decidetheperfect.badge",
       { grid: defaultBadgeGrid(), name: "Decision-v1" },
-      storageGet("decidetheperfect.badge", {})
+      ["grid", "name"]
     ),
     routeCleanup: []
   };
 
-  if (!Array.isArray(state.agenda)) state.agenda = [];
-  if (!Array.isArray(state.filters.tracks)) state.filters.tracks = [];
+  state.agenda = Array.isArray(state.agenda)
+    ? state.agenda.filter(id => typeof id === "string" && Boolean(sessionById(id)))
+    : [];
+  state.filters.tracks = Array.isArray(state.filters.tracks)
+    ? state.filters.tracks.filter(t => typeof t === "string" && Boolean(trackById(t)))
+    : [];
+  state.filters.agendaOnly = Boolean(state.filters.agendaOnly);
   if (!["d1", "d2", "d3"].includes(state.filters.day)) state.filters.day = "d1";
   if (!["timeline", "table"].includes(state.filters.view)) state.filters.view = "timeline";
   if (state.ticketDay && !trackById(state.ticketDay)) state.ticketDay = "";
-  if (typeof state.badge.grid !== "string" || state.badge.grid.length !== 256) {
+  if (typeof state.badge.grid !== "string" || !/^[0-8]{256}$/.test(state.badge.grid)) {
     state.badge.grid = defaultBadgeGrid();
   }
-  if (typeof state.badge.name !== "string") state.badge.name = "Decision-v1";
+  state.badge.name = typeof state.badge.name === "string"
+    ? state.badge.name.replace(/[\x00-\x1F\x7F]/g, "").slice(0, 18)
+    : "Decision-v1";
 
   function toggleAgenda(sessionId) {
     const idx = state.agenda.indexOf(sessionId);
@@ -5638,6 +6247,14 @@ const APP = (() => {
         <div class="grid ps-wrap" id="protein-swarm-host"></div>
       </section>
 
+      <section class="sec" id="rlcd-chess" data-surface="sodium" data-pager="RLCD Chess">
+        <div class="grid">
+          <p class="col-1-3 t-micro">(Pure RLCD Chess · Zero Neural Nets)</p>
+          <h2 class="col-5-12 t-h2 reveal-text">Play full chess against all ten RLCD agents—deciding and self-training via calibrated scores.</h2>
+        </div>
+        <div class="grid ch-wrap" id="rlcd-chess-host"></div>
+      </section>
+
       <section class="sec" id="poster" data-surface="paper" data-pager="Poster wall">
         <div class="grid">
           <div class="poster-head-left t-small">
@@ -5688,6 +6305,7 @@ const APP = (() => {
     initDaysSection();
     initSpeakersPreview();
     initProteinSwarm();
+    initRLCDChess();
     initPosterWall();
     buildCapacityGrid(document.getElementById("home-capacity-wrap"), {});
 
@@ -8153,6 +8771,2132 @@ const APP = (() => {
     syncAllUI(true);
   }
 
+  // L6b Pure RLCD 10-Swarm Chess Arena (Zero Neural Networks)
+  function initRLCDChess() {
+    const host = document.getElementById("rlcd-chess-host");
+    if (!host) return;
+
+    const chClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const CH_WEIGHT_KEYS = ["mat", "pst", "center", "mob", "safety", "pawn", "pair", "see", "tactic", "tempo", "guard", "endg"];
+    const CH_WEIGHT_LABELS = {
+      mat: "Material",
+      pst: "Positional PST",
+      center: "Center Grip",
+      mob: "Mobility",
+      safety: "King Safety",
+      pawn: "Pawn Struct",
+      pair: "Bishop/Rook",
+      see: "Exchange SEE",
+      tactic: "Checks/Forks",
+      tempo: "Tempo/Dev",
+      guard: "Refutation Guard",
+      endg: "Endgame King"
+    };
+    const CH_WEIGHT_BOUNDS = {
+      mat: [0.65, 1.85],
+      pst: [0.05, 0.70],
+      center: [0.05, 0.85],
+      mob: [0.05, 0.70],
+      safety: [0.10, 0.95],
+      pawn: [0.05, 0.75],
+      pair: [0.05, 0.80],
+      see: [0.20, 1.25],
+      tactic: [0.10, 1.05],
+      tempo: [0.02, 0.55],
+      guard: [0.15, 1.15],
+      endg: [0.05, 0.80]
+    };
+
+    const CH_BASE_MODEL = {
+      weights: {
+        mat: 1.08,
+        pst: 0.25,
+        center: 0.36,
+        mob: 0.24,
+        safety: 0.44,
+        pawn: 0.31,
+        pair: 0.37,
+        see: 0.64,
+        tactic: 0.48,
+        tempo: 0.18,
+        guard: 0.56,
+        endg: 0.34
+      },
+      temp: 0.84,
+      episodes: 240,
+      brier: 0.068,
+      ece: 0.014,
+      wins: 148,
+      draws: 58,
+      losses: 34
+    };
+
+    function loadChessRlcdModel() {
+      const saved = storageGet("decidetheperfect.chessRlcdWeights", null);
+      const model = {
+        weights: Object.assign({}, CH_BASE_MODEL.weights),
+        temp: CH_BASE_MODEL.temp,
+        episodes: CH_BASE_MODEL.episodes,
+        brier: CH_BASE_MODEL.brier,
+        ece: CH_BASE_MODEL.ece,
+        wins: CH_BASE_MODEL.wins,
+        draws: CH_BASE_MODEL.draws,
+        losses: CH_BASE_MODEL.losses
+      };
+      if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+        if (saved.weights && typeof saved.weights === "object" && !Array.isArray(saved.weights)) {
+          for (let i = 0; i < CH_WEIGHT_KEYS.length; i++) {
+            const k = CH_WEIGHT_KEYS[i];
+            const val = Number(saved.weights[k]);
+            if (Number.isFinite(val)) {
+              model.weights[k] = chClamp(val, CH_WEIGHT_BOUNDS[k][0], CH_WEIGHT_BOUNDS[k][1]);
+            }
+          }
+        }
+        if (Number.isFinite(Number(saved.temp))) model.temp = chClamp(Number(saved.temp), 0.45, 1.45);
+        if (Number.isFinite(Number(saved.episodes))) model.episodes = chClamp(Math.round(Number(saved.episodes)), 0, 999999);
+        if (Number.isFinite(Number(saved.brier))) model.brier = chClamp(Number(saved.brier), 0.005, 0.45);
+        if (Number.isFinite(Number(saved.ece))) model.ece = chClamp(Number(saved.ece), 0.002, 0.35);
+        if (Number.isFinite(Number(saved.wins))) model.wins = chClamp(Math.round(Number(saved.wins)), 0, 999999);
+        if (Number.isFinite(Number(saved.draws))) model.draws = chClamp(Math.round(Number(saved.draws)), 0, 999999);
+        if (Number.isFinite(Number(saved.losses))) model.losses = chClamp(Math.round(Number(saved.losses)), 0, 999999);
+      }
+      return model;
+    }
+
+    let rlcdModel = loadChessRlcdModel();
+    function saveChessRlcdModel() {
+      storageSet("decidetheperfect.chessRlcdWeights", rlcdModel);
+    }
+
+    // Crisp 16x16 pixel-art chess sprites (O = outline, F = body, A = accent trim)
+    const PIXEL_PIECE_GRIDS = {
+      P: [
+        "................",
+        "......OOOO......",
+        ".....OFFFFO.....",
+        ".....OFAAFO.....",
+        ".....OFFFFO.....",
+        "......OOOO......",
+        ".....OFFFFO.....",
+        "......OFFO......",
+        ".....OFFFFO.....",
+        ".....OFFFFO.....",
+        "....OFFFFFFO....",
+        "....OFFFFFFO....",
+        "...OAAAAAAAAO...",
+        "...OFFFFFFFFO...",
+        "..OOOOOOOOOOOO..",
+        "................"
+      ],
+      N: [
+        "................",
+        ".....OOOOO......",
+        "....OFFFFFO.....",
+        "...OFFAAFFFO....",
+        "..OFFFFFFFFFO...",
+        "..OFFFFOOOFOO...",
+        "...OOOO..OFFO...",
+        ".....OFFFFFO....",
+        "....OFFFFFFFO...",
+        "....OFFFFFFFO...",
+        "...OFFFFFFFFFO..",
+        "...OFFFFFFFFFO..",
+        "..OAAAAAAAAAAO..",
+        "..OFFFFFFFFFFO..",
+        ".OOOOOOOOOOOOOO.",
+        "................"
+      ],
+      B: [
+        "................",
+        ".......OO.......",
+        "......OAAO......",
+        ".....OFFFFO.....",
+        "....OFAFAFFO....",
+        "....OFFFAFFO....",
+        "....OFFFFFFO....",
+        ".....OFFFFO.....",
+        "......OOOO......",
+        ".....OFFFFO.....",
+        "....OFFFFFFO....",
+        "....OFFFFFFO....",
+        "...OAAAAAAAAO...",
+        "...OFFFFFFFFO...",
+        "..OOOOOOOOOOOO..",
+        "................"
+      ],
+      R: [
+        "................",
+        "..OOO.OOOO.OOO..",
+        "..OFO.OFFO.OFO..",
+        "..OFOOOOOOOOFO..",
+        "..OAAAAAAAAAAO..",
+        "...OFFFFFFFFO...",
+        "...OFFFFFFFFO...",
+        "...OFFFFFFFFO...",
+        "...OFFFFFFFFO...",
+        "...OFFFFFFFFO...",
+        "..OFFFFFFFFFFO..",
+        "..OFFFFFFFFFFO..",
+        "..OAAAAAAAAAAO..",
+        "..OFFFFFFFFFFO..",
+        ".OOOOOOOOOOOOOO.",
+        "................"
+      ],
+      Q: [
+        "................",
+        ".OO..OO..OO..OO.",
+        ".OA..OA..OA..AO.",
+        ".OFO.OFOOFO.OFO.",
+        ".OFFOFFFFFFOFFO.",
+        "..OFFFFFFFFFFO..",
+        "..OFAFFFFFFAFO..",
+        "..OFFFFFFFFFFO..",
+        "...OFFFFFFFFO...",
+        "...OFFFFFFFFO...",
+        "..OFFFFFFFFFFO..",
+        "..OAAAAAAAAAAO..",
+        "..OFFFFFFFFFFO..",
+        "..OFFFFFFFFFFO..",
+        ".OOOOOOOOOOOOOO.",
+        "................"
+      ],
+      K: [
+        ".......OO.......",
+        "......OAAO......",
+        ".....OAAAAO.....",
+        "......OAAO......",
+        "..OOOO.OO.OOOO..",
+        ".OFFFFOOOOFFFFO.",
+        ".OFFAFFFFFFAFFO.",
+        ".OFFFFFFFFFFFFO.",
+        "..OFFFFFFFFFFO..",
+        "...OFFFFFFFFO...",
+        "...OFFFFFFFFO...",
+        "..OAAAAAAAAAAO..",
+        "..OFFFFFFFFFFO..",
+        "..OFFFFFFFFFFO..",
+        ".OOOOOOOOOOOOOO.",
+        "................"
+      ]
+    };
+
+    function renderPixelPieceSvg(piece, extraClass) {
+      if (!piece) return "";
+      const isWhite = piece === piece.toUpperCase();
+      const type = piece.toUpperCase();
+      const grid = PIXEL_PIECE_GRIDS[type];
+      if (!grid) return "";
+      const colO = isWhite ? "#0A0A0A" : "#EEDCEC";
+      const colF = isWhite ? "#FFFFFF" : "#0A0A0A";
+      const colA = isWhite ? "#2370E8" : "#F3ACF0";
+      let rects = "";
+      for (let y = 0; y < 16; y++) {
+        const row = grid[y];
+        for (let x = 0; x < 16; x++) {
+          const ch = row[x];
+          if (ch === ".") continue;
+          const fill = ch === "O" ? colO : ch === "F" ? colF : colA;
+          rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`;
+        }
+      }
+      const cls = extraClass ? esc(extraClass) : "ch-piece-svg";
+      return `<svg class="${cls}" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+    }
+
+    // Standard Chess Piece Values & PeSTO-inspired non-neural integer PSTs
+    const PIECE_VAL = { p: 100, n: 320, b: 335, r: 500, q: 900, k: 20000 };
+    const PST_MG = {
+      p: [
+        0,  0,  0,  0,  0,  0,  0,  0,
+       98,134, 61, 95, 68,126, 34,-11,
+       -6,  7, 26, 31, 65, 56, 25,-20,
+      -14, 13,  6, 21, 23, 12, 17,-23,
+      -27, -2, -5, 12, 17,  6, 10,-25,
+      -26, -4, -4,-10,  3,  3, 33,-12,
+      -35, -1,-20,-23,-15, 24, 38,-22,
+        0,  0,  0,  0,  0,  0,  0,  0
+      ],
+      n: [
+      -167,-89,-34,-49, 61,-97,-15,-107,
+       -73,-41, 72, 36, 23, 62,  7, -17,
+       -47, 60, 37, 65, 84,129, 73,  44,
+        -9, 17, 19, 53, 37, 69, 18,  22,
+       -13,  4, 16, 13, 28, 19, 21,  -8,
+       -23, -9, 12, 10, 19, 17, 25, -16,
+       -29,-53,-12, -3, -1, 18,-14, -19,
+      -105,-21,-58,-33,-17,-28,-19, -23
+      ],
+      b: [
+       -29,  4,-82,-37,-25,-42,  7, -8,
+       -26, 16,-18,-13, 30, 59, 18,-47,
+       -16, 37, 43, 40, 35, 50, 37, -2,
+        -4,  5, 19, 50, 37, 37,  7, -2,
+        -6, 13, 13, 26, 34, 12, 10,  4,
+         0, 15, 15, 15, 14, 27, 18, 10,
+         4, 15, 16,  0,  7, 21, 33,  1,
+       -33, -3,-14,-21,-13,-12,-39,-21
+      ],
+      r: [
+        32, 42, 32, 51, 63,  9, 31, 43,
+        27, 32, 58, 62, 80, 67, 26, 44,
+        -5, 19, 26, 36, 17, 45, 61, 16,
+       -24,-11,  7, 26, 24, 35, -8,-20,
+       -36,-26,-12, -1,  9, -7,  6,-23,
+       -45,-25,-16,-17,  3,  0, -5,-33,
+       -44,-16,-20, -9, -1, 11, -6,-71,
+       -19,-13,  1, 17, 16,  7,-37,-26
+      ],
+      q: [
+       -28,  0, 29, 12, 59, 44, 43, 45,
+       -24,-39, -5,  1,-16, 57, 28, 54,
+       -13,-17,  7,  8, 29, 56, 47, 57,
+       -27,-27,-16,-16, -1, 17, -2,  1,
+        -9,-26, -9,-10, -2, -4,  3, -3,
+       -14,  2,-11, -2, -5,  2, 14,  5,
+       -35, -8, 11,  2,  8, 15, -3,  1,
+        -1,-18, -9, 10,-15,-25,-31,-50
+      ],
+      k: [
+       -65, 23, 16,-15,-56,-34,  2, 13,
+        29, -1,-20, -7, -8, -4,-38,-29,
+        -9, 24,  2,-16,-20,  6, 22,-22,
+       -17,-20,-12,-27,-30,-25,-14,-36,
+       -49, -1,-27,-39,-46,-44,-33,-51,
+       -14,-14,-22,-46,-44,-30,-15,-27,
+         1,  7, -8,-64,-43,-16,  9,  8,
+       -15, 36, 12,-54,  8,-28, 24, 14
+      ]
+    };
+    const PST_K_END = [
+      -74,-35,-18,-18,-11, 15,  4,-17,
+      -12, 17, 14, 17, 17, 38, 23, 11,
+       10, 17, 23, 15, 20, 45, 44, 13,
+       -8, 22, 24, 27, 26, 33, 26,  3,
+      -18, -4, 21, 24, 27, 23,  9,-11,
+      -19, -3, 11, 21, 23, 16,  7, -9,
+      -27,-11,  4, 13, 14,  4, -5,-17,
+      -53,-34,-21,-11,-28,-14,-24,-43
+    ];
+
+    const FILES = "abcdefgh";
+    const RANKS = "87654321";
+    const sqName = sq => FILES[sq & 7] + RANKS[sq >> 3];
+    const sideOf = p => (p ? (p === p.toUpperCase() ? "w" : "b") : null);
+    const otherSide = s => (s === "w" ? "b" : "w");
+
+    function createInitialPosition() {
+      const b = [
+        "r","n","b","q","k","b","n","r",
+        "p","p","p","p","p","p","p","p",
+        null,null,null,null,null,null,null,null,
+        null,null,null,null,null,null,null,null,
+        null,null,null,null,null,null,null,null,
+        null,null,null,null,null,null,null,null,
+        "P","P","P","P","P","P","P","P",
+        "R","N","B","Q","K","B","N","R"
+      ];
+      const pos = {
+        board: b,
+        turn: "w",
+        castling: { K: true, Q: true, k: true, q: true },
+        ep: -1,
+        halfmove: 0,
+        fullmove: 1,
+        posCounts: Object.create(null)
+      };
+      const k = posKey(pos);
+      pos.posCounts[k] = 1;
+      return pos;
+    }
+
+    function posKey(pos) {
+      let s = "";
+      for (let i = 0; i < 64; i++) s += pos.board[i] || ".";
+      s += pos.turn;
+      s += (pos.castling.K ? "K" : "") + (pos.castling.Q ? "Q" : "") + (pos.castling.k ? "k" : "") + (pos.castling.q ? "q" : "");
+      s += ":" + pos.ep;
+      return s;
+    }
+
+    function clonePos(pos, trackCounts) {
+      const counts = Object.create(null);
+      if (trackCounts && pos.posCounts) {
+        const ks = Object.keys(pos.posCounts);
+        for (let i = 0; i < ks.length; i++) counts[ks[i]] = pos.posCounts[ks[i]];
+      }
+      return {
+        board: pos.board.slice(),
+        turn: pos.turn,
+        castling: { K: pos.castling.K, Q: pos.castling.Q, k: pos.castling.k, q: pos.castling.q },
+        ep: pos.ep,
+        halfmove: pos.halfmove,
+        fullmove: pos.fullmove,
+        posCounts: counts
+      };
+    }
+
+    function findKing(board, side) {
+      const target = side === "w" ? "K" : "k";
+      for (let i = 0; i < 64; i++) {
+        if (board[i] === target) return i;
+      }
+      return -1;
+    }
+
+    const KNIGHT_OFFSETS = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+    const KING_OFFSETS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+    const ORTHO_DIRS = [[-1,0],[1,0],[0,-1],[0,1]];
+    const DIAG_DIRS = [[-1,-1],[-1,1],[1,-1],[1,1]];
+
+    function isSquareAttacked(board, sq, bySide) {
+      const r = sq >> 3, c = sq & 7;
+      // Pawns
+      if (bySide === "w") {
+        if (r + 1 < 8) {
+          if (c - 1 >= 0 && board[(r + 1) * 8 + (c - 1)] === "P") return true;
+          if (c + 1 < 8 && board[(r + 1) * 8 + (c + 1)] === "P") return true;
+        }
+      } else {
+        if (r - 1 >= 0) {
+          if (c - 1 >= 0 && board[(r - 1) * 8 + (c - 1)] === "p") return true;
+          if (c + 1 < 8 && board[(r - 1) * 8 + (c + 1)] === "p") return true;
+        }
+      }
+      // Knights
+      const nChar = bySide === "w" ? "N" : "n";
+      for (let i = 0; i < 8; i++) {
+        const nr = r + KNIGHT_OFFSETS[i][0], nc = c + KNIGHT_OFFSETS[i][1];
+        if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && board[nr * 8 + nc] === nChar) return true;
+      }
+      // King
+      const kChar = bySide === "w" ? "K" : "k";
+      for (let i = 0; i < 8; i++) {
+        const kr = r + KING_OFFSETS[i][0], kc = c + KING_OFFSETS[i][1];
+        if (kr >= 0 && kr < 8 && kc >= 0 && kc < 8 && board[kr * 8 + kc] === kChar) return true;
+      }
+      // Orthogonal sliders (R, Q)
+      const rChar = bySide === "w" ? "R" : "r";
+      const qChar = bySide === "w" ? "Q" : "q";
+      for (let d = 0; d < 4; d++) {
+        const dr = ORTHO_DIRS[d][0], dc = ORTHO_DIRS[d][1];
+        let rr = r + dr, cc = c + dc;
+        while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {
+          const p = board[rr * 8 + cc];
+          if (p) {
+            if (p === rChar || p === qChar) return true;
+            break;
+          }
+          rr += dr; cc += dc;
+        }
+      }
+      // Diagonal sliders (B, Q)
+      const bChar = bySide === "w" ? "B" : "b";
+      for (let d = 0; d < 4; d++) {
+        const dr = DIAG_DIRS[d][0], dc = DIAG_DIRS[d][1];
+        let rr = r + dr, cc = c + dc;
+        while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {
+          const p = board[rr * 8 + cc];
+          if (p) {
+            if (p === bChar || p === qChar) return true;
+            break;
+          }
+          rr += dr; cc += dc;
+        }
+      }
+      return false;
+    }
+
+    function isInCheck(board, side) {
+      const kSq = findKing(board, side);
+      if (kSq < 0) return false;
+      return isSquareAttacked(board, kSq, otherSide(side));
+    }
+
+    function applyMoveCopy(pos, move, trackCounts) {
+      const next = clonePos(pos, trackCounts);
+      const b = next.board;
+      const side = pos.turn;
+      const piece = b[move.from];
+      const pLower = piece ? piece.toLowerCase() : "";
+      const target = b[move.to];
+
+      b[move.from] = null;
+      if (move.epCapture) {
+        const capSq = side === "w" ? move.to + 8 : move.to - 8;
+        b[capSq] = null;
+      }
+      if (move.promo) {
+        b[move.to] = side === "w" ? move.promo.toUpperCase() : move.promo.toLowerCase();
+      } else {
+        b[move.to] = piece;
+      }
+
+      if (move.castle === "K") { b[63] = null; b[61] = "R"; }
+      else if (move.castle === "Q") { b[56] = null; b[59] = "R"; }
+      else if (move.castle === "k") { b[7] = null; b[5] = "r"; }
+      else if (move.castle === "q") { b[0] = null; b[3] = "r"; }
+
+      // Update castling rights
+      if (piece === "K") { next.castling.K = false; next.castling.Q = false; }
+      else if (piece === "k") { next.castling.k = false; next.castling.q = false; }
+      if (move.from === 63 || move.to === 63) next.castling.K = false;
+      if (move.from === 56 || move.to === 56) next.castling.Q = false;
+      if (move.from === 7 || move.to === 7) next.castling.k = false;
+      if (move.from === 0 || move.to === 0) next.castling.q = false;
+
+      // En passant target
+      if (pLower === "p" && Math.abs((move.from >> 3) - (move.to >> 3)) === 2) {
+        next.ep = ((move.from >> 3) + (move.to >> 3)) / 2 * 8 + (move.from & 7);
+      } else {
+        next.ep = -1;
+      }
+
+      next.halfmove = (pLower === "p" || target || move.epCapture) ? 0 : pos.halfmove + 1;
+      if (side === "b") next.fullmove += 1;
+      next.turn = otherSide(side);
+
+      if (trackCounts) {
+        const k = posKey(next);
+        next.posCounts[k] = (next.posCounts[k] || 0) + 1;
+      }
+      return next;
+    }
+
+    function genPseudoMoves(pos, capturesOnly) {
+      const b = pos.board;
+      const side = pos.turn;
+      const enemy = otherSide(side);
+      const moves = [];
+
+      for (let sq = 0; sq < 64; sq++) {
+        const piece = b[sq];
+        if (!piece || sideOf(piece) !== side) continue;
+        const r = sq >> 3, c = sq & 7;
+        const t = piece.toLowerCase();
+
+        if (t === "p") {
+          const dir = side === "w" ? -1 : 1;
+          const startRank = side === "w" ? 6 : 1;
+          const promoRank = side === "w" ? 0 : 7;
+          const nr = r + dir;
+          if (nr >= 0 && nr < 8) {
+            const fwd = nr * 8 + c;
+            if (!capturesOnly && !b[fwd]) {
+              if (nr === promoRank) {
+                const promos = ["q", "r", "b", "n"];
+                for (let pi = 0; pi < 4; pi++) moves.push({ from: sq, to: fwd, piece, promo: promos[pi], captured: null });
+              } else {
+                moves.push({ from: sq, to: fwd, piece, promo: null, captured: null });
+                if (r === startRank) {
+                  const dbl = (r + dir * 2) * 8 + c;
+                  if (!b[dbl]) moves.push({ from: sq, to: dbl, piece, promo: null, captured: null });
+                }
+              }
+            }
+            for (let dc = -1; dc <= 1; dc += 2) {
+              const nc = c + dc;
+              if (nc < 0 || nc > 7) continue;
+              const capSq = nr * 8 + nc;
+              const capP = b[capSq];
+              if (capP && sideOf(capP) === enemy) {
+                if (nr === promoRank) {
+                  const promos = ["q", "r", "b", "n"];
+                  for (let pi = 0; pi < 4; pi++) moves.push({ from: sq, to: capSq, piece, promo: promos[pi], captured: capP });
+                } else {
+                  moves.push({ from: sq, to: capSq, piece, promo: null, captured: capP });
+                }
+              } else if (capSq === pos.ep) {
+                moves.push({ from: sq, to: capSq, piece, promo: null, captured: side === "w" ? "p" : "P", epCapture: true });
+              }
+            }
+          }
+        } else if (t === "n") {
+          for (let i = 0; i < 8; i++) {
+            const nr = r + KNIGHT_OFFSETS[i][0], nc = c + KNIGHT_OFFSETS[i][1];
+            if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
+            const to = nr * 8 + nc, target = b[to];
+            if (!target) {
+              if (!capturesOnly) moves.push({ from: sq, to, piece, captured: null });
+            } else if (sideOf(target) === enemy) {
+              moves.push({ from: sq, to, piece, captured: target });
+            }
+          }
+        } else if (t === "b" || t === "r" || t === "q") {
+          const dirs = t === "b" ? DIAG_DIRS : t === "r" ? ORTHO_DIRS : DIAG_DIRS.concat(ORTHO_DIRS);
+          for (let d = 0; d < dirs.length; d++) {
+            let rr = r + dirs[d][0], cc = c + dirs[d][1];
+            while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {
+              const to = rr * 8 + cc, target = b[to];
+              if (!target) {
+                if (!capturesOnly) moves.push({ from: sq, to, piece, captured: null });
+              } else {
+                if (sideOf(target) === enemy) moves.push({ from: sq, to, piece, captured: target });
+                break;
+              }
+              rr += dirs[d][0]; cc += dirs[d][1];
+            }
+          }
+        } else if (t === "k") {
+          for (let i = 0; i < 8; i++) {
+            const nr = r + KING_OFFSETS[i][0], nc = c + KING_OFFSETS[i][1];
+            if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
+            const to = nr * 8 + nc, target = b[to];
+            if (!target) {
+              if (!capturesOnly) moves.push({ from: sq, to, piece, captured: null });
+            } else if (sideOf(target) === enemy) {
+              moves.push({ from: sq, to, piece, captured: target });
+            }
+          }
+          if (!capturesOnly && !isInCheck(b, side)) {
+            if (side === "w" && sq === 60) {
+              if (pos.castling.K && !b[61] && !b[62] && b[63] === "R" && !isSquareAttacked(b, 61, "b") && !isSquareAttacked(b, 62, "b")) {
+                moves.push({ from: 60, to: 62, piece, castle: "K", captured: null });
+              }
+              if (pos.castling.Q && !b[59] && !b[58] && !b[57] && b[56] === "R" && !isSquareAttacked(b, 59, "b") && !isSquareAttacked(b, 58, "b")) {
+                moves.push({ from: 60, to: 58, piece, castle: "Q", captured: null });
+              }
+            } else if (side === "b" && sq === 4) {
+              if (pos.castling.k && !b[5] && !b[6] && b[7] === "r" && !isSquareAttacked(b, 5, "w") && !isSquareAttacked(b, 6, "w")) {
+                moves.push({ from: 4, to: 6, piece, castle: "k", captured: null });
+              }
+              if (pos.castling.q && !b[3] && !b[2] && !b[1] && b[0] === "r" && !isSquareAttacked(b, 3, "w") && !isSquareAttacked(b, 2, "w")) {
+                moves.push({ from: 4, to: 2, piece, castle: "q", captured: null });
+              }
+            }
+          }
+        }
+      }
+      return moves;
+    }
+
+    function genLegalMoves(pos, capturesOnly) {
+      const pseudo = genPseudoMoves(pos, Boolean(capturesOnly));
+      const legal = [];
+      for (let i = 0; i < pseudo.length; i++) {
+        const m = pseudo[i];
+        const next = applyMoveCopy(pos, m, false);
+        if (!isInCheck(next.board, pos.turn)) {
+          m._nextPos = next;
+          legal.push(m);
+        }
+      }
+      return legal;
+    }
+
+    function isInsufficientMaterial(board) {
+      let minorW = 0, minorB = 0;
+      let bishopColW = -1, bishopColB = -1;
+      for (let i = 0; i < 64; i++) {
+        const p = board[i];
+        if (!p) continue;
+        const l = p.toLowerCase();
+        if (l === "p" || l === "r" || l === "q") return false;
+        if (l === "n") {
+          if (p === "N") minorW++; else minorB++;
+        } else if (l === "b") {
+          const sqCol = ((i >> 3) + (i & 7)) & 1;
+          if (p === "B") { minorW++; bishopColW = sqCol; }
+          else { minorB++; bishopColB = sqCol; }
+        }
+      }
+      if (minorW === 0 && minorB === 0) return true;
+      if ((minorW === 1 && minorB === 0) || (minorW === 0 && minorB === 1)) return true;
+      if (minorW === 1 && minorB === 1 && bishopColW !== -1 && bishopColW === bishopColB) return true;
+      return false;
+    }
+
+    function getGameOutcome(pos, legalMoves) {
+      const moves = legalMoves || genLegalMoves(pos, false);
+      const inChk = isInCheck(pos.board, pos.turn);
+      if (moves.length === 0) {
+        if (inChk) {
+          return { over: true, winner: otherSide(pos.turn), reason: "Checkmate" };
+        }
+        return { over: true, winner: "draw", reason: "Stalemate" };
+      }
+      if (pos.halfmove >= 100) return { over: true, winner: "draw", reason: "50-Move Rule" };
+      if (isInsufficientMaterial(pos.board)) return { over: true, winner: "draw", reason: "Insufficient Material" };
+      const k = posKey(pos);
+      if ((pos.posCounts[k] || 0) >= 3) return { over: true, winner: "draw", reason: "Threefold Repetition" };
+      return { over: false, winner: null, reason: inChk ? "Check" : "Active" };
+    }
+
+    function moveToSAN(pos, move, allLegal) {
+      if (move.castle === "K" || move.castle === "k") {
+        const next = move._nextPos || applyMoveCopy(pos, move, false);
+        const oppMoves = genLegalMoves(next, false);
+        const chk = isInCheck(next.board, next.turn);
+        return "O-O" + (chk ? (oppMoves.length === 0 ? "#" : "+") : "");
+      }
+      if (move.castle === "Q" || move.castle === "q") {
+        const next = move._nextPos || applyMoveCopy(pos, move, false);
+        const oppMoves = genLegalMoves(next, false);
+        const chk = isInCheck(next.board, next.turn);
+        return "O-O-O" + (chk ? (oppMoves.length === 0 ? "#" : "+") : "");
+      }
+      const pUpper = move.piece.toUpperCase();
+      let san = "";
+      if (pUpper === "P") {
+        if (move.captured) san += FILES[move.from & 7] + "x";
+        san += sqName(move.to);
+        if (move.promo) san += "=" + move.promo.toUpperCase();
+      } else {
+        san += pUpper;
+        const peers = (allLegal || []).filter(m =>
+          m.from !== move.from && m.to === move.to && m.piece === move.piece
+        );
+        if (peers.length > 0) {
+          const sameFile = peers.some(m => (m.from & 7) === (move.from & 7));
+          const sameRank = peers.some(m => (m.from >> 3) === (move.from >> 3));
+          if (!sameFile) san += FILES[move.from & 7];
+          else if (!sameRank) san += RANKS[move.from >> 3];
+          else san += sqName(move.from);
+        }
+        if (move.captured) san += "x";
+        san += sqName(move.to);
+      }
+      const next = move._nextPos || applyMoveCopy(pos, move, false);
+      const chk = isInCheck(next.board, next.turn);
+      if (chk) {
+        const oppMoves = genLegalMoves(next, false);
+        san += oppMoves.length === 0 ? "#" : "+";
+      }
+      return san;
+    }
+
+    // Pure RLCD 12-Feature Board Extractor (Zero Neural Networks)
+    const CORE_CENTER = [27, 28, 35, 36]; // d5, e5, d4, e4
+    const EXT_CENTER = [18, 19, 20, 21, 26, 29, 34, 37, 42, 43, 44, 45];
+
+    function extractFeatures(pos, perspective) {
+      const b = pos.board;
+      let matW = 0, matB = 0, nonPawnMat = 0;
+      let pstMg = 0, pstEg = 0;
+      let bishopsW = 0, bishopsB = 0;
+      let devW = 0, devB = 0;
+      let pawnStruct = 0, pairScore = 0;
+      let kingSqW = -1, kingSqB = -1;
+      const pawnFilesW = [0,0,0,0,0,0,0,0];
+      const pawnFilesB = [0,0,0,0,0,0,0,0];
+
+      for (let i = 0; i < 64; i++) {
+        const p = b[i];
+        if (!p) continue;
+        const isW = p === p.toUpperCase();
+        const t = p.toLowerCase();
+        const r = i >> 3, c = i & 7;
+        const pstIdx = isW ? i : ((7 - r) * 8 + c);
+
+        if (t === "k") {
+          if (isW) kingSqW = i; else kingSqB = i;
+          pstMg += (isW ? 1 : -1) * PST_MG.k[pstIdx];
+          pstEg += (isW ? 1 : -1) * PST_K_END[pstIdx];
+          continue;
+        }
+
+        const v = PIECE_VAL[t];
+        if (isW) matW += v; else matB += v;
+        if (t !== "p") nonPawnMat += v;
+
+        const mg = PST_MG[t][pstIdx];
+        pstMg += (isW ? 1 : -1) * mg;
+        pstEg += (isW ? 1 : -1) * (t === "p" ? mg * 1.35 : mg);
+
+        if (t === "p") {
+          if (isW) pawnFilesW[c]++; else pawnFilesB[c]++;
+        } else if (t === "b") {
+          if (isW) bishopsW++; else bishopsB++;
+          if (isW && r < 7) devW += 0.25;
+          if (!isW && r > 0) devB += 0.25;
+        } else if (t === "n") {
+          if (isW && r < 7) devW += 0.28;
+          if (!isW && r > 0) devB += 0.28;
+        } else if (t === "r") {
+          // 7th rank & open file handled below
+          if (isW && r === 1) pairScore += 0.35;
+          if (!isW && r === 6) pairScore -= 0.35;
+        }
+      }
+
+      const egBlend = chClamp(1 - nonPawnMat / 5400, 0, 1);
+      const pstDiff = ((pstMg * (1 - egBlend) + pstEg * egBlend) / 100);
+      const matDiff = (matW - matB) / 100;
+
+      // Bishop pair + rook file bonuses + pawn structure
+      if (bishopsW >= 2) pairScore += 0.45;
+      if (bishopsB >= 2) pairScore -= 0.45;
+
+      for (let c = 0; c < 8; c++) {
+        if (pawnFilesW[c] > 1) pawnStruct -= 0.22 * (pawnFilesW[c] - 1);
+        if (pawnFilesB[c] > 1) pawnStruct += 0.22 * (pawnFilesB[c] - 1);
+        const isoW = pawnFilesW[c] > 0 && (c === 0 || pawnFilesW[c - 1] === 0) && (c === 7 || pawnFilesW[c + 1] === 0);
+        const isoB = pawnFilesB[c] > 0 && (c === 0 || pawnFilesB[c - 1] === 0) && (c === 7 || pawnFilesB[c + 1] === 0);
+        if (isoW) pawnStruct -= 0.18;
+        if (isoB) pawnStruct += 0.18;
+      }
+
+      // Passed pawns & rook open/semi-open files
+      for (let i = 0; i < 64; i++) {
+        const p = b[i];
+        if (!p) continue;
+        const r = i >> 3, c = i & 7;
+        if (p === "P") {
+          let passed = true;
+          for (let rr = r - 1; rr >= 1 && passed; rr--) {
+            for (let cc = Math.max(0, c - 1); cc <= Math.min(7, c + 1); cc++) {
+              if (b[rr * 8 + cc] === "p") { passed = false; break; }
+            }
+          }
+          if (passed) pawnStruct += 0.20 + (6 - r) * 0.14;
+        } else if (p === "p") {
+          let passed = true;
+          for (let rr = r + 1; rr <= 6 && passed; rr++) {
+            for (let cc = Math.max(0, c - 1); cc <= Math.min(7, c + 1); cc++) {
+              if (b[rr * 8 + cc] === "P") { passed = false; break; }
+            }
+          }
+          if (passed) pawnStruct -= 0.20 + (r - 1) * 0.14;
+        } else if (p === "R") {
+          if (pawnFilesW[c] === 0) pairScore += pawnFilesB[c] === 0 ? 0.30 : 0.16;
+        } else if (p === "r") {
+          if (pawnFilesB[c] === 0) pairScore -= pawnFilesW[c] === 0 ? 0.30 : 0.16;
+        }
+      }
+
+      // Center grip
+      let centerScore = 0;
+      for (let i = 0; i < CORE_CENTER.length; i++) {
+        const sq = CORE_CENTER[i];
+        if (b[sq]) centerScore += sideOf(b[sq]) === "w" ? 0.28 : -0.28;
+        if (isSquareAttacked(b, sq, "w")) centerScore += 0.16;
+        if (isSquareAttacked(b, sq, "b")) centerScore -= 0.16;
+      }
+      for (let i = 0; i < EXT_CENTER.length; i++) {
+        const sq = EXT_CENTER[i];
+        if (b[sq]) centerScore += sideOf(b[sq]) === "w" ? 0.08 : -0.08;
+      }
+
+      // King safety (pawn shelter + castled placement - enemy zone attacks)
+      let safetyDiff = 0;
+      if (kingSqW >= 0) {
+        const kr = kingSqW >> 3, kc = kingSqW & 7;
+        if (egBlend < 0.7) {
+          if (kr === 7 && (kc >= 6 || kc <= 2)) safetyDiff += 0.38;
+          else if (kr === 7 && kc === 4 && !pos.castling.K && !pos.castling.Q) safetyDiff -= 0.34;
+          for (let dc = -1; dc <= 1; dc++) {
+            const nc = kc + dc;
+            if (nc >= 0 && nc < 8 && kr - 1 >= 0 && b[(kr - 1) * 8 + nc] === "P") safetyDiff += 0.16;
+          }
+        }
+        let dangerW = 0;
+        for (let i = 0; i < 8; i++) {
+          const ar = kr + KING_OFFSETS[i][0], ac = kc + KING_OFFSETS[i][1];
+          if (ar >= 0 && ar < 8 && ac >= 0 && ac < 8 && isSquareAttacked(b, ar * 8 + ac, "b")) dangerW++;
+        }
+        safetyDiff -= dangerW * 0.12 * (1 - egBlend * 0.5);
+      }
+      if (kingSqB >= 0) {
+        const kr = kingSqB >> 3, kc = kingSqB & 7;
+        if (egBlend < 0.7) {
+          if (kr === 0 && (kc >= 6 || kc <= 2)) safetyDiff -= 0.38;
+          else if (kr === 0 && kc === 4 && !pos.castling.k && !pos.castling.q) safetyDiff += 0.34;
+          for (let dc = -1; dc <= 1; dc++) {
+            const nc = kc + dc;
+            if (nc >= 0 && nc < 8 && kr + 1 < 8 && b[(kr + 1) * 8 + nc] === "p") safetyDiff -= 0.16;
+          }
+        }
+        let dangerB = 0;
+        for (let i = 0; i < 8; i++) {
+          const ar = kr + KING_OFFSETS[i][0], ac = kc + KING_OFFSETS[i][1];
+          if (ar >= 0 && ar < 8 && ac >= 0 && ac < 8 && isSquareAttacked(b, ar * 8 + ac, "w")) dangerB++;
+        }
+        safetyDiff += dangerB * 0.12 * (1 - egBlend * 0.5);
+      }
+
+      // Hanging / en-prise static exchange scan (used heavily by RLCD-Edge-500M)
+      let hangingDiff = 0;
+      let maxThreatOnW = 0, maxThreatOnB = 0;
+      for (let i = 0; i < 64; i++) {
+        const p = b[i];
+        if (!p || p.toLowerCase() === "k") continue;
+        const isW = p === p.toUpperCase();
+        const val = PIECE_VAL[p.toLowerCase()] / 100;
+        const att = isSquareAttacked(b, i, isW ? "b" : "w");
+        if (att) {
+          const def = isSquareAttacked(b, i, isW ? "w" : "b");
+          const risk = def ? val * 0.24 : val * 0.72;
+          if (isW) { if (risk > maxThreatOnW) maxThreatOnW = risk; }
+          else { if (risk > maxThreatOnB) maxThreatOnB = risk; }
+        }
+      }
+      hangingDiff = (maxThreatOnB - maxThreatOnW) * 0.65;
+
+      // Endgame king proximity & opposition
+      let endgDiff = 0;
+      if (egBlend > 0.35 && kingSqW >= 0 && kingSqB >= 0) {
+        const wDist = Math.abs((kingSqW >> 3) - 3.5) + Math.abs((kingSqW & 7) - 3.5);
+        const bDist = Math.abs((kingSqB >> 3) - 3.5) + Math.abs((kingSqB & 7) - 3.5);
+        endgDiff = (bDist - wDist) * 0.16 * egBlend;
+      }
+
+      // Checks & tempo
+      const inChkW = isInCheck(b, "w") ? -0.45 : 0;
+      const inChkB = isInCheck(b, "b") ? 0.45 : 0;
+      const tempoRaw = pos.turn === "w" ? 0.18 : -0.18;
+
+      const sgn = perspective === "w" ? 1 : -1;
+      const guardRaw = hangingDiff + (pos.turn === perspective ? 0.08 : -Math.max(maxThreatOnW, maxThreatOnB) * 0.25 * (pos.turn === "w" ? -1 : 1));
+
+      return {
+        mat: matDiff * sgn,
+        pst: pstDiff * sgn,
+        center: centerScore * sgn,
+        mob: (devW - devB) * sgn,
+        safety: safetyDiff * sgn,
+        pawn: pawnStruct * sgn,
+        pair: pairScore * sgn,
+        see: hangingDiff * sgn,
+        tactic: (inChkW + inChkB) * sgn,
+        tempo: tempoRaw * sgn,
+        guard: (perspective === "w" ? -maxThreatOnW * 0.35 + maxThreatOnB * 0.18 : -maxThreatOnB * 0.35 + maxThreatOnW * 0.18),
+        endg: endgDiff * sgn
+      };
+    }
+
+    function evalRLCDDot(feats, weights) {
+      let sum = 0;
+      for (let i = 0; i < CH_WEIGHT_KEYS.length; i++) {
+        const k = CH_WEIGHT_KEYS[i];
+        sum += feats[k] * weights[k];
+      }
+      return sum;
+    }
+
+    // Calibrated Opening Priors (non-neural RLCD domain policy)
+    function openingBookBonus(pos, move) {
+      if (pos.fullmove > 4) return 0;
+      const from = sqName(move.from), to = sqName(move.to);
+      const uci = from + to;
+      if (pos.turn === "w") {
+        if (pos.fullmove === 1) {
+          if (uci === "e2e4" || uci === "d2d4") return 0.55;
+          if (uci === "c2c4" || uci === "g1f3") return 0.44;
+        }
+        if (uci === "g1f3" || uci === "b1c3" || uci === "f1c4" || uci === "f1b5" || uci === "c1f4" || uci === "e1g1") return 0.42;
+      } else {
+        if (pos.fullmove === 1) {
+          if (uci === "e7e5" || uci === "c7c5" || uci === "d7d5" || uci === "e7e6" || uci === "c7c6") return 0.52;
+          if (uci === "g8f6") return 0.44;
+        }
+        if (uci === "g8f6" || uci === "b8c6" || uci === "f8e7" || uci === "f8c5" || uci === "e8g8") return 0.40;
+      }
+      return 0;
+    }
+
+    function orderMoves(moves) {
+      return moves.slice().sort((a, b) => {
+        let sa = 0, sb = 0;
+        if (a.captured) sa += PIECE_VAL[a.captured.toLowerCase()] * 10 - PIECE_VAL[a.piece.toLowerCase()];
+        if (b.captured) sb += PIECE_VAL[b.captured.toLowerCase()] * 10 - PIECE_VAL[b.piece.toLowerCase()];
+        if (a.promo) sa += 8500;
+        if (b.promo) sb += 8500;
+        if (a.castle) sa += 450;
+        if (b.castle) sb += 450;
+        return sb - sa;
+      });
+    }
+
+    function quiescence(pos, alpha, beta, qPly, rootWeights, stats) {
+      stats.nodes++;
+      const side = pos.turn;
+      const standPat = evalRLCDDot(extractFeatures(pos, side), rootWeights) * 100;
+      if (standPat >= beta) return beta;
+      if (alpha < standPat) alpha = standPat;
+      if (qPly <= 0) return alpha;
+
+      const caps = orderMoves(genLegalMoves(pos, true));
+      for (let i = 0; i < caps.length; i++) {
+        const m = caps[i];
+        const next = m._nextPos || applyMoveCopy(pos, m, false);
+        const score = -quiescence(next, -beta, -alpha, qPly - 1, rootWeights, stats);
+        if (score >= beta) return beta;
+        if (score > alpha) alpha = score;
+      }
+      return alpha;
+    }
+
+    function negamaxRLCD(pos, depth, alpha, beta, ply, rootWeights, stats) {
+      stats.nodes++;
+      const side = pos.turn;
+      const legal = genLegalMoves(pos, false);
+      if (legal.length === 0) {
+        if (isInCheck(pos.board, side)) return -90000 + ply;
+        return 0;
+      }
+      if (pos.halfmove >= 100 || isInsufficientMaterial(pos.board)) return 0;
+      if (depth <= 0) {
+        return quiescence(pos, alpha, beta, 3, rootWeights, stats);
+      }
+
+      const ordered = orderMoves(legal);
+      let best = -999999;
+      for (let i = 0; i < ordered.length; i++) {
+        const m = ordered[i];
+        const next = m._nextPos || applyMoveCopy(pos, m, false);
+        const score = -negamaxRLCD(next, depth - 1, -beta, -alpha, ply + 1, rootWeights, stats);
+        if (score > best) best = score;
+        if (score > alpha) alpha = score;
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+
+    // 10-Swarm Pure RLCD Decision Engine
+    function runSwarmDecision(pos, threshold, searchDepth) {
+      const t0 = performance.now();
+      const side = pos.turn;
+      const legal = genLegalMoves(pos, false);
+      if (legal.length === 0) return null;
+
+      // Phase A: All 8 System-1 RLCD heads evaluate candidate moves
+      const cands = legal.map(m => {
+        const next = m._nextPos || applyMoveCopy(pos, m, false);
+        const feats = extractFeatures(next, side);
+        const sys1Raw = evalRLCDDot(feats, rlcdModel.weights) + openingBookBonus(pos, m);
+        const givesChk = isInCheck(next.board, next.turn);
+        const mvv = m.captured ? (PIECE_VAL[m.captured.toLowerCase()] - PIECE_VAL[m.piece.toLowerCase()] * 0.2) / 100 : 0;
+        const noulSafe = feats.see > -2.4 && (!givesChk || feats.guard > -2.2);
+        const sys1Logit = sys1Raw + (givesChk ? 0.38 : 0) + (m.castle ? 0.48 : 0) + mvv * 0.25;
+        return {
+          move: m,
+          san: moveToSAN(pos, m, legal),
+          next,
+          feats,
+          sys1Logit,
+          mvv,
+          givesChk,
+          noulSafe,
+          sys2Score: null,
+          finalLogit: sys1Logit
+        };
+      });
+
+      // Calibrated softmax for System-1 RLCD-Jev-7B
+      const maxSys1 = Math.max(...cands.map(c => c.sys1Logit));
+      let sumExp1 = 0;
+      for (let i = 0; i < cands.length; i++) {
+        cands[i]._exp1 = Math.exp(chClamp((cands[i].sys1Logit - maxSys1) / rlcdModel.temp, -18, 0));
+        sumExp1 += cands[i]._exp1;
+      }
+      for (let i = 0; i < cands.length; i++) {
+        cands[i].pSys1 = cands[i]._exp1 / (sumExp1 || 1);
+      }
+
+      cands.sort((a, b) => b.sys1Logit - a.sys1Logit);
+      const topSys1 = cands[0];
+      const escalated = (topSys1.pSys1 < threshold) || cands.some(c => c.givesChk || c.move.captured);
+      const stats = { nodes: 0 };
+
+      // Phase B: RLCD-Cascade + RLCD-Guard-v2 System-2 Alpha-Beta + Quiescence search
+      const shortlistCount = escalated ? Math.min(cands.length, 10) : Math.min(cands.length, 4);
+      const depthRemaining = Math.max(1, searchDepth - 1);
+      let bestRootCp = -999999;
+      for (let i = 0; i < shortlistCount; i++) {
+        const c = cands[i];
+        const rootAlpha = i >= 4 ? (bestRootCp - 180) : -999999;
+        const abCp = -negamaxRLCD(c.next, depthRemaining, -999999, -rootAlpha, 1, rlcdModel.weights, stats);
+        if (abCp > bestRootCp) bestRootCp = abCp;
+        c.sys2Score = abCp / 100;
+        // Blend RLCD System-2 tactical value with opening/positional RLCD policy prior
+        c.finalLogit = c.sys2Score + openingBookBonus(pos, c.move) * 0.45 + (c.move.castle ? 0.25 : 0);
+      }
+      for (let i = shortlistCount; i < cands.length; i++) {
+        cands[i].sys2Score = cands[i].sys1Logit;
+        cands[i].finalLogit = cands[i].sys1Logit - 0.8;
+      }
+
+      cands.sort((a, b) => b.finalLogit - a.finalLogit);
+
+      // Calibrated softmax over final 10-swarm scores
+      const maxFinal = cands[0].finalLogit;
+      let sumFinal = 0;
+      for (let i = 0; i < cands.length; i++) {
+        cands[i]._expF = Math.exp(chClamp((cands[i].finalLogit - maxFinal) / rlcdModel.temp, -18, 0));
+        sumFinal += cands[i]._expF;
+      }
+      for (let i = 0; i < cands.length; i++) {
+        cands[i].pFinal = cands[i]._expF / (sumFinal || 1);
+      }
+
+      const best = cands[0];
+      const elapsedMs = Math.max(2, Math.round(performance.now() - t0));
+
+      // Score individual verdicts across all 10 DATA.speakers agents
+      const agentSpec = [
+        { id: "rlcd-jev-7b", pick: topSys1, p: best.pFinal, status: best.pFinal >= threshold ? "LOCKED" : "SYSTEM-2", note: `Logit ${(best.sys1Logit).toFixed(2)} · policy top ${best.san}` },
+        { id: "rlcd-score-pro", pick: cands.slice().sort((a, b) => (b.feats.pst + b.feats.pawn + b.feats.endg) - (a.feats.pst + a.feats.pawn + a.feats.endg))[0], p: chClamp(0.62 + (best.feats.pst + best.feats.pawn) * 0.14, 0.35, 0.99), status: "LOCKED", note: `Pos grade ${(3 + chClamp(best.feats.pst + best.feats.pawn, -1.8, 1.9)).toFixed(2)}/5.00` },
+        { id: "rlcd-rank-pair", pick: cands.slice().sort((a, b) => (b.feats.see + b.mvv) - (a.feats.see + a.mvv))[0], p: chClamp(0.65 + best.mvv * 0.12, 0.40, 0.99), status: "LOCKED", note: `Top capture/SEE ranker` },
+        { id: "rlcd-choice-mini", pick: best, p: chClamp(topSys1.pSys1 * 1.15, 0.40, 0.98), status: topSys1.san === best.san ? "LOCKED" : "EVAL", note: best.givesChk ? "Motif: CHECK" : pos.fullmove <= 4 ? "Motif: OPENING" : best.move.captured ? "Motif: CAPTURE" : "Motif: MANEUVER" },
+        { id: "rlcd-edge-500m", pick: cands.slice().sort((a, b) => b.feats.see - a.feats.see)[0], p: chClamp(0.75 + best.feats.see * 0.08, 0.32, 0.99), status: best.feats.see < -1.5 ? "VETO" : "LOCKED", note: `4-bit SEE ${best.feats.see >= 0 ? "+" : ""}${best.feats.see.toFixed(2)}` },
+        { id: "rlcd-noul-gate", pick: best, p: best.noulSafe ? 0.96 : 0.38, status: best.noulSafe ? "LOCKED" : "SYSTEM-2", note: best.noulSafe ? "Blunder invariant: SAFE" : "Risk band flagged" },
+        { id: "rlcd-typesafe-ts", pick: cands.slice().sort((a, b) => b.feats.safety - a.feats.safety)[0], p: chClamp(0.74 + best.feats.safety * 0.15, 0.40, 0.99), status: "LOCKED", note: `King safety ${best.feats.safety >= 0 ? "+" : ""}${best.feats.safety.toFixed(2)}` },
+        { id: "rlcd-cascade-router", pick: best, p: best.pFinal, status: escalated ? "SYSTEM-2" : "LOCKED", note: `${searchDepth}-ply+Q · ${stats.nodes} nodes` },
+        { id: "rlcd-guard-v2", pick: best, p: chClamp(0.84 + best.feats.guard * 0.14, 0.30, 0.99), status: best.feats.guard < -1.8 ? "SYSTEM-2" : "LOCKED", note: `Refutation ${best.feats.guard >= 0 ? "+" : ""}${best.feats.guard.toFixed(2)}` },
+        { id: "rlcd-vision-4b", pick: cands.slice().sort((a, b) => (b.feats.center + b.feats.mob) - (a.feats.center + a.feats.mob))[0], p: chClamp(0.68 + (best.feats.center + best.feats.mob) * 0.12, 0.38, 0.99), status: "LOCKED", note: `Center+Mob ${(best.feats.center + best.feats.mob).toFixed(2)}` }
+      ];
+
+      const agentVerdicts = agentSpec.map(spec => {
+        const sp = speakerById(spec.id) || { id: spec.id, name: spec.id, track: "systems", role: "RLCD Agent" };
+        const tObj = trackById(sp.track);
+        return {
+          id: sp.id,
+          name: sp.name,
+          family: tObj ? tObj.label : sp.track,
+          color: tObj ? tObj.chipBg : DATA.tokens.sodium,
+          voteSan: spec.pick ? spec.pick.san : best.san,
+          p: chClamp(spec.p, 0.05, 0.99),
+          status: spec.status,
+          note: spec.note
+        };
+      });
+
+      const agreeCount = agentVerdicts.filter(a => a.voteSan === best.san).length;
+      return {
+        best,
+        topCandidates: cands.slice(0, 4),
+        agentVerdicts,
+        agreeCount,
+        escalated,
+        nodes: stats.nodes,
+        elapsedMs
+      };
+    }
+
+    // Pure RLCD Self-Play & TD(0) + Brier Calibration Trainer (NO neural nets!)
+    function trainOneSelfPlayEpisode() {
+      let sim = createInitialPosition();
+      const traj = [];
+      const maxPlies = 44;
+
+      for (let ply = 0; ply < maxPlies; ply++) {
+        const legal = genLegalMoves(sim, false);
+        if (legal.length === 0) break;
+
+        // 1-ply tactical lookahead + calibrated softmax sampling
+        const evals = [];
+        let maxZ = -999999;
+        for (let i = 0; i < legal.length; i++) {
+          const m = legal[i];
+          const next = m._nextPos || applyMoveCopy(sim, m, false);
+          const f = extractFeatures(next, sim.turn);
+          const oppCaps = genLegalMoves(next, true);
+          let worstSwing = 0;
+          for (let j = 0; j < Math.min(oppCaps.length, 6); j++) {
+            const capV = PIECE_VAL[oppCaps[j].captured.toLowerCase()] / 100;
+            if (capV > worstSwing) worstSwing = capV;
+          }
+          const z = evalRLCDDot(f, rlcdModel.weights) + openingBookBonus(sim, m) - worstSwing * 0.18;
+          if (z > maxZ) maxZ = z;
+          evals.push({ m, next, f, z });
+        }
+
+        let sumE = 0;
+        for (let i = 0; i < evals.length; i++) {
+          evals[i].e = Math.exp(chClamp((evals[i].z - maxZ) / rlcdModel.temp, -14, 0));
+          sumE += evals[i].e;
+        }
+        let r = Math.random() * sumE;
+        let chosen = evals[0];
+        for (let i = 0; i < evals.length; i++) {
+          r -= evals[i].e;
+          if (r <= 0) { chosen = evals[i]; break; }
+        }
+        const pPred = 1 / (1 + Math.exp(-chClamp(chosen.z * 0.55 / rlcdModel.temp, -8, 8)));
+        traj.push({ side: sim.turn, feats: chosen.f, vPred: chosen.z, pPred });
+        sim = chosen.next;
+      }
+
+      // Compute terminal or adjudicated advantage from White perspective
+      const rem = genLegalMoves(sim, false);
+      const out = getGameOutcome(sim, rem);
+      let whiteTarget = 0;
+      if (out.over) {
+        if (out.winner === "w") whiteTarget = 6.0;
+        else if (out.winner === "b") whiteTarget = -6.0;
+      } else {
+        const fw = extractFeatures(sim, "w");
+        whiteTarget = chClamp(evalRLCDDot(fw, rlcdModel.weights), -6, 6);
+      }
+
+      let epBrier = 0;
+      const lrW = 0.0085;
+      for (let t = 0; t < traj.length; t++) {
+        const step = traj[t];
+        const disc = Math.pow(0.95, traj.length - 1 - t);
+        const targetVal = (step.side === "w" ? whiteTarget : -whiteTarget) * disc;
+        const tdErr = chClamp(targetVal - step.vPred, -2.5, 2.5);
+        for (let ki = 0; ki < CH_WEIGHT_KEYS.length; ki++) {
+          const k = CH_WEIGHT_KEYS[ki];
+          const updated = rlcdModel.weights[k] + lrW * tdErr * chClamp(step.feats[k], -2.5, 2.5);
+          rlcdModel.weights[k] = chClamp(updated, CH_WEIGHT_BOUNDS[k][0], CH_WEIGHT_BOUNDS[k][1]);
+        }
+        const yBin = 1 / (1 + Math.exp(-chClamp(targetVal * 0.55, -6, 6)));
+        epBrier += (step.pPred - yBin) * (step.pPred - yBin);
+      }
+
+      if (traj.length > 0) {
+        const meanBrier = epBrier / traj.length;
+        rlcdModel.brier = Number(chClamp(rlcdModel.brier * 0.88 + meanBrier * 0.12, 0.012, 0.35).toFixed(4));
+        const brierGap = meanBrier - 0.055;
+        rlcdModel.temp = Number(chClamp(rlcdModel.temp + (brierGap > 0 ? 0.006 : -0.004), 0.55, 1.30).toFixed(3));
+        rlcdModel.ece = Number(chClamp(rlcdModel.ece * 0.90 + Math.abs(meanBrier - 0.052) * 0.18, 0.005, 0.18).toFixed(4));
+      }
+
+      rlcdModel.episodes += 1;
+      if (whiteTarget > 0.75) rlcdModel.wins += 1;
+      else if (whiteTarget < -0.75) rlcdModel.losses += 1;
+      else rlcdModel.draws += 1;
+    }
+
+    // Online TD(0) + Brier Update Helper for Live Simulated Games
+    function applyTrajectoryRlcdUpdate(traj, whiteTarget) {
+      if (!traj || traj.length === 0) return;
+      let epBrier = 0;
+      const lrW = 0.0085;
+      for (let t = 0; t < traj.length; t++) {
+        const step = traj[t];
+        const disc = Math.pow(0.95, traj.length - 1 - t);
+        const targetVal = (step.side === "w" ? whiteTarget : -whiteTarget) * disc;
+        const tdErr = chClamp(targetVal - step.vPred, -2.5, 2.5);
+        for (let ki = 0; ki < CH_WEIGHT_KEYS.length; ki++) {
+          const k = CH_WEIGHT_KEYS[ki];
+          const updated = rlcdModel.weights[k] + lrW * tdErr * chClamp(step.feats[k], -2.5, 2.5);
+          rlcdModel.weights[k] = chClamp(updated, CH_WEIGHT_BOUNDS[k][0], CH_WEIGHT_BOUNDS[k][1]);
+        }
+        const yBin = 1 / (1 + Math.exp(-chClamp(targetVal * 0.55, -6, 6)));
+        epBrier += (step.pPred - yBin) * (step.pPred - yBin);
+      }
+
+      const meanBrier = epBrier / traj.length;
+      rlcdModel.brier = Number(chClamp(rlcdModel.brier * 0.88 + meanBrier * 0.12, 0.012, 0.35).toFixed(4));
+      const brierGap = meanBrier - 0.055;
+      rlcdModel.temp = Number(chClamp(rlcdModel.temp + (brierGap > 0 ? 0.006 : -0.004), 0.55, 1.30).toFixed(3));
+      rlcdModel.ece = Number(chClamp(rlcdModel.ece * 0.90 + Math.abs(meanBrier - 0.052) * 0.18, 0.005, 0.18).toFixed(4));
+      rlcdModel.episodes += 1;
+      if (whiteTarget > 0.75) rlcdModel.wins += 1;
+      else if (whiteTarget < -0.75) rlcdModel.losses += 1;
+      else rlcdModel.draws += 1;
+    }
+
+    // Live Match & Continuous Simulation State
+    const st = {
+      pos: createInitialPosition(),
+      undoStack: [],
+      historyMoves: [],
+      simTraj: [],
+      selectedSq: -1,
+      legalFromSelected: [],
+      pendingPromo: null, // { from, to, options }
+      lastMove: null, // { from, to }
+      humanSide: state.chessRlcd.humanSide === "b" ? "b" : "w",
+      mode: "play", // "play" | "sim"
+      simRunning: false,
+      simSpeedMs: 420,
+      showForecast: true,
+      forecastDecision: null,
+      simGamesDone: 0,
+      threshold: chClamp(Number(state.chessRlcd.threshold) || 0.90, 0.75, 0.98),
+      searchDepth: state.chessRlcd.searchDepth === 3 ? 3 : 2,
+      aiThinking: false,
+      trainingActive: false,
+      trainProgress: "",
+      selectedAgentId: state.chessRlcd.selectedAgentId || null,
+      lastDecision: null,
+      audioOn: false
+    };
+
+    let aiTimer = 0;
+    let simTimer = 0;
+    let trainTimer = 0;
+
+    function playClickTone(kind) {
+      if (!st.audioOn || typeof window.AudioContext === "undefined") return;
+      try {
+        const ctx = new window.AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.value = kind === "cap" ? 310 : kind === "chk" ? 520 : kind === "end" ? 660 : 220;
+        gain.gain.setValueAtTime(0.04, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.085);
+        osc.onended = () => ctx.close().catch(() => {});
+      } catch (_) {}
+    }
+
+    // Render crisp shell once
+    host.innerHTML = `
+      <div class="ch-stage">
+        <div class="ch-toolbar">
+          <div class="ch-toolbar-group">
+            <div class="seg-group" role="group" aria-label="Arena Mode">
+              <button type="button" class="ch-btn" data-chmode="play" aria-pressed="true">Play vs RLCD</button>
+              <button type="button" class="ch-btn" data-chmode="sim" aria-pressed="false">Live Simulation</button>
+            </div>
+            <button type="button" class="ch-btn is-primary" id="ch-sim-toggle-btn">Run Sim</button>
+            <button type="button" class="ch-btn" id="ch-step-btn">Step Move</button>
+            <button type="button" class="ch-btn" id="ch-speed-btn">Speed: 420ms</button>
+            <button type="button" class="ch-btn" id="ch-new-btn">New Game</button>
+            <button type="button" class="ch-btn" id="ch-side-btn">Play as: White</button>
+            <button type="button" class="ch-btn" id="ch-undo-btn">Undo</button>
+          </div>
+          <div class="ch-toolbar-group">
+            <button type="button" class="ch-btn" id="ch-forecast-btn" aria-pressed="true">Arrow: On</button>
+            <button type="button" class="ch-btn" id="ch-sound-btn" aria-pressed="false">SFX: Off</button>
+            <button type="button" class="ch-btn is-train" id="ch-train-btn">Train 15 RLCD</button>
+            <button type="button" class="ch-btn" id="ch-resetw-btn">Reset Weights</button>
+            <div class="seg-group" role="group" aria-label="System-2 Search Depth">
+              <button type="button" class="ch-btn" data-chdepth="2" aria-pressed="true">2-Ply+Q</button>
+              <button type="button" class="ch-btn" data-chdepth="3" aria-pressed="false">3-Ply+Q</button>
+            </div>
+            <label class="ch-slider-label" for="ch-tau">
+              <span>Gate τ</span>
+              <input class="ch-slider" id="ch-tau" type="range" min="0.75" max="0.98" step="0.01" value="${st.threshold.toFixed(2)}" />
+              <span id="ch-tau-val">${st.threshold.toFixed(2)}</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ch-main-grid">
+          <div class="ch-board-col">
+            <div class="ch-player-bar" id="ch-top-bar"></div>
+            <div class="ch-board-shell">
+              <div class="ch-board-grid" id="ch-board-grid" role="grid" aria-label="RLCD Chessboard"></div>
+              <svg class="ch-arrow-svg" id="ch-arrow-svg" viewBox="0 0 800 800" aria-hidden="true"></svg>
+              <div class="ch-overlay-box" id="ch-overlay" hidden></div>
+            </div>
+            <div class="ch-player-bar" id="ch-bot-bar"></div>
+            <div class="ch-status-strip">
+              <span id="ch-status-text">Ready — Click any piece to play or press Run Sim</span>
+              <span id="ch-engine-meta">2-Ply+Q · τ=${st.threshold.toFixed(2)}</span>
+            </div>
+          </div>
+
+          <div class="ch-side-col">
+            <div class="ch-kpi-strip" id="ch-kpi-strip"></div>
+
+            <div class="ch-subhead t-micro">
+              <span>CONTINUOUS NEXT-MOVE PREDICTIONS (CALIBRATED p)</span>
+              <span id="ch-cascade-tag">WAITING</span>
+            </div>
+            <div class="ch-cands-box" id="ch-cands-box"></div>
+
+            <div class="ch-subhead t-micro">
+              <span>10-SWARM CONSENSUS MATRIX</span>
+              <span id="ch-consensus-lbl">READY</span>
+            </div>
+            <div class="ch-agents-grid" id="ch-agents-grid"></div>
+
+            <div class="ch-subhead t-micro">
+              <span>LEARNED RLCD FEATURE WEIGHTS (PURE TD + BRIER)</span>
+              <span id="ch-train-status">T=${rlcdModel.temp.toFixed(2)}</span>
+            </div>
+            <div class="ch-weight-bars" id="ch-weight-bars"></div>
+
+            <div class="ch-bottom-split">
+              <div>
+                <div class="ch-subhead t-micro" style="margin-bottom:4px;"><span>SAN MOVE LOG</span></div>
+                <div class="ch-movelog" id="ch-movelog"></div>
+              </div>
+              <div>
+                <div class="ch-subhead t-micro" style="margin-bottom:4px;"><span>DECISION TRACE JSON</span></div>
+                <pre class="ch-trace-pre" id="ch-trace-pre"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const modeBtns = Array.from(host.querySelectorAll("[data-chmode]"));
+    const simToggleBtn = document.getElementById("ch-sim-toggle-btn");
+    const stepBtn = document.getElementById("ch-step-btn");
+    const speedBtn = document.getElementById("ch-speed-btn");
+    const newBtn = document.getElementById("ch-new-btn");
+    const sideBtn = document.getElementById("ch-side-btn");
+    const undoBtn = document.getElementById("ch-undo-btn");
+    const forecastBtn = document.getElementById("ch-forecast-btn");
+    const soundBtn = document.getElementById("ch-sound-btn");
+    const trainBtn = document.getElementById("ch-train-btn");
+    const resetWBtn = document.getElementById("ch-resetw-btn");
+    const depthBtns = Array.from(host.querySelectorAll("[data-chdepth]"));
+    const tauInput = document.getElementById("ch-tau");
+    const tauValEl = document.getElementById("ch-tau-val");
+    const topBarEl = document.getElementById("ch-top-bar");
+    const botBarEl = document.getElementById("ch-bot-bar");
+    const gridEl = document.getElementById("ch-board-grid");
+    const arrowSvgEl = document.getElementById("ch-arrow-svg");
+    const overlayEl = document.getElementById("ch-overlay");
+    const statusTextEl = document.getElementById("ch-status-text");
+    const engineMetaEl = document.getElementById("ch-engine-meta");
+    const kpiStripEl = document.getElementById("ch-kpi-strip");
+    const cascadeTagEl = document.getElementById("ch-cascade-tag");
+    const candsBoxEl = document.getElementById("ch-cands-box");
+    const consensusLblEl = document.getElementById("ch-consensus-lbl");
+    const agentsGridEl = document.getElementById("ch-agents-grid");
+    const trainStatusEl = document.getElementById("ch-train-status");
+    const weightBarsEl = document.getElementById("ch-weight-bars");
+    const movelogEl = document.getElementById("ch-movelog");
+    const tracePreEl = document.getElementById("ch-trace-pre");
+
+    function clearTimers() {
+      if (aiTimer) { window.clearTimeout(aiTimer); aiTimer = 0; }
+      if (simTimer) { window.clearTimeout(simTimer); simTimer = 0; }
+    }
+
+    function computeCapturedAndMaterial(pos) {
+      const startCounts = { P: 8, N: 2, B: 2, R: 2, Q: 1, p: 8, n: 2, b: 2, r: 2, q: 1 };
+      const cur = Object.create(null);
+      let wMat = 0, bMat = 0;
+      for (let i = 0; i < 64; i++) {
+        const p = pos.board[i];
+        if (!p) continue;
+        cur[p] = (cur[p] || 0) + 1;
+        const l = p.toLowerCase();
+        if (l !== "k") {
+          if (p === p.toUpperCase()) wMat += PIECE_VAL[l];
+          else bMat += PIECE_VAL[l];
+        }
+      }
+      const order = ["q", "r", "b", "n", "p"];
+      const capByW = [];
+      const capByB = [];
+      for (let i = 0; i < order.length; i++) {
+        const lc = order[i];
+        const uc = lc.toUpperCase();
+        const missB = Math.max(0, startCounts[lc] - (cur[lc] || 0));
+        for (let k = 0; k < missB; k++) capByW.push(lc);
+        const missW = Math.max(0, startCounts[uc] - (cur[uc] || 0));
+        for (let k = 0; k < missW; k++) capByB.push(uc);
+      }
+      return { capByW, capByB, diffW: Math.round((wMat - bMat) / 100) };
+    }
+
+    function computeForecastForCurrentPos() {
+      const out = getGameOutcome(st.pos);
+      if (out.over) {
+        st.forecastDecision = null;
+        return null;
+      }
+      const dec = runSwarmDecision(st.pos, st.threshold, st.searchDepth);
+      st.forecastDecision = dec;
+      return dec;
+    }
+
+    function executeMove(move, decisionMeta, fromSimOrStep) {
+      const allLegal = genLegalMoves(st.pos, false);
+      const san = moveToSAN(st.pos, move, allLegal);
+      const sideMoved = st.pos.turn;
+
+      st.undoStack.push({
+        pos: clonePos(st.pos, true),
+        lastMove: st.lastMove ? { from: st.lastMove.from, to: st.lastMove.to } : null,
+        lastDecision: st.lastDecision
+      });
+
+      const nextPos = applyMoveCopy(st.pos, move, true);
+      const feats = decisionMeta && decisionMeta.best && decisionMeta.best.feats
+        ? decisionMeta.best.feats
+        : extractFeatures(nextPos, sideMoved);
+      const vPred = evalRLCDDot(feats, rlcdModel.weights);
+      const pPred = 1 / (1 + Math.exp(-chClamp(vPred * 0.55 / rlcdModel.temp, -8, 8)));
+      st.simTraj.push({ side: sideMoved, feats, vPred, pPred });
+
+      st.pos = nextPos;
+      st.historyMoves.push({ san, side: sideMoved });
+      st.lastMove = { from: move.from, to: move.to };
+      st.selectedSq = -1;
+      st.legalFromSelected = [];
+      st.pendingPromo = null;
+      if (decisionMeta) st.lastDecision = decisionMeta;
+
+      const out = getGameOutcome(st.pos);
+      if (out.over) playClickTone("end");
+      else if (out.reason === "Check") playClickTone("chk");
+      else if (move.captured) playClickTone("cap");
+      else playClickTone("move");
+
+      // Recompute next-turn continuous prediction immediately!
+      if (!out.over) {
+        computeForecastForCurrentPos();
+      } else {
+        st.forecastDecision = null;
+        // Apply online TD + Brier RL update when a game completes (or after long play)
+        let wt = 0;
+        if (out.winner === "w") wt = 6.0;
+        else if (out.winner === "b") wt = -6.0;
+        applyTrajectoryRlcdUpdate(st.simTraj, wt);
+        saveChessRlcdModel();
+        st.simTraj = [];
+      }
+
+      renderChessUI();
+
+      if (st.mode === "sim" && st.simRunning) {
+        if (out.over || st.historyMoves.length >= 120) {
+          if (!out.over) {
+            const fw = extractFeatures(st.pos, "w");
+            applyTrajectoryRlcdUpdate(st.simTraj, chClamp(evalRLCDDot(fw, rlcdModel.weights), -6, 6));
+            saveChessRlcdModel();
+            st.simTraj = [];
+          }
+          st.simGamesDone += 1;
+          simTimer = window.setTimeout(() => {
+            simTimer = 0;
+            if (st.mode === "sim" && st.simRunning) {
+              resetGame(st.humanSide, true);
+            }
+          }, 950);
+        } else {
+          scheduleSimStep();
+        }
+        return;
+      }
+
+      if (!out.over && st.mode === "play" && !fromSimOrStep && st.pos.turn !== st.humanSide) {
+        scheduleAiTurn();
+      }
+    }
+
+    function scheduleAiTurn() {
+      if (aiTimer) window.clearTimeout(aiTimer);
+      st.aiThinking = true;
+      renderBarsAndStatus();
+      aiTimer = window.setTimeout(() => {
+        aiTimer = 0;
+        if (st.mode !== "play" || st.pos.turn === st.humanSide) {
+          st.aiThinking = false;
+          renderBarsAndStatus();
+          return;
+        }
+        const res = st.forecastDecision || runSwarmDecision(st.pos, st.threshold, st.searchDepth);
+        st.aiThinking = false;
+        if (res && res.best) {
+          executeMove(res.best.move, res, false);
+        } else {
+          renderChessUI();
+        }
+      }, 220);
+    }
+
+    function scheduleSimStep() {
+      if (simTimer) window.clearTimeout(simTimer);
+      if (st.mode !== "sim" || !st.simRunning) return;
+      simTimer = window.setTimeout(() => {
+        simTimer = 0;
+        if (st.mode !== "sim" || !st.simRunning) return;
+        const out = getGameOutcome(st.pos);
+        if (out.over) return;
+        const dec = st.forecastDecision || runSwarmDecision(st.pos, st.threshold, st.searchDepth);
+        if (dec && dec.best) {
+          executeMove(dec.best.move, dec, true);
+        } else {
+          st.simRunning = false;
+          renderChessUI();
+        }
+      }, st.simSpeedMs);
+    }
+
+    function onSquareClick(sq) {
+      if (st.aiThinking || st.pendingPromo) return;
+      const out = getGameOutcome(st.pos);
+      if (out.over) return;
+
+      // If user clicks a piece while simulation is running, seamlessly pause simulation and hand control to user!
+      if (st.mode === "sim") {
+        st.simRunning = false;
+        st.mode = "play";
+        clearTimers();
+        const clickedP = st.pos.board[sq];
+        if (clickedP && sideOf(clickedP)) {
+          st.humanSide = sideOf(clickedP);
+          state.chessRlcd.humanSide = st.humanSide;
+        } else {
+          st.humanSide = st.pos.turn;
+          state.chessRlcd.humanSide = st.humanSide;
+        }
+      }
+
+      if (st.pos.turn !== st.humanSide) return;
+
+      // Did user click a legal destination?
+      const matching = st.legalFromSelected.filter(m => m.to === sq);
+      if (matching.length > 0) {
+        if (matching.length > 1 && matching[0].promo) {
+          st.pendingPromo = { options: matching };
+          renderOverlay();
+          return;
+        }
+        executeMove(matching[0], st.forecastDecision, false);
+        return;
+      }
+
+      const piece = st.pos.board[sq];
+      if (piece && sideOf(piece) === st.humanSide) {
+        if (st.selectedSq === sq) {
+          st.selectedSq = -1;
+          st.legalFromSelected = [];
+        } else {
+          st.selectedSq = sq;
+          const allLegal = genLegalMoves(st.pos, false);
+          st.legalFromSelected = allLegal.filter(m => m.from === sq);
+        }
+        renderBarsAndStatus();
+        renderBoard();
+      } else {
+        st.selectedSq = -1;
+        st.legalFromSelected = [];
+        renderBarsAndStatus();
+        renderBoard();
+      }
+    }
+
+    function renderBarsAndStatus() {
+      const matInfo = computeCapturedAndMaterial(st.pos);
+      const flipped = st.mode === "play" && st.humanSide === "b";
+      const topSide = flipped ? "w" : "b";
+      const botSide = flipped ? "b" : "w";
+      const out = getGameOutcome(st.pos);
+      const nextPred = st.forecastDecision && st.forecastDecision.best ? st.forecastDecision.best.san : "—";
+      const nextProb = st.forecastDecision && st.forecastDecision.best ? st.forecastDecision.best.pFinal.toFixed(2) : "—";
+
+      const renderPlayerBar = (side) => {
+        const isAi = st.mode === "sim" || side !== st.humanSide;
+        const isTurn = !out.over && st.pos.turn === side;
+        const caps = side === "w" ? matInfo.capByW : matInfo.capByB;
+        const adv = side === "w" ? matInfo.diffW : -matInfo.diffW;
+        const pipCls = isTurn ? (isAi ? "ch-turn-pip is-think" : "ch-turn-pip is-active") : "ch-turn-pip";
+        const label = st.mode === "sim"
+          ? `RLCD-${side === "w" ? "WHITE" : "BLACK"} SWARM`
+          : isAi
+          ? `RLCD-10 SWARM (${side === "w" ? "WHITE" : "BLACK"})`
+          : `YOU (${side === "w" ? "WHITE" : "BLACK"})`;
+        const badge = isTurn
+          ? (st.mode === "sim"
+              ? (st.simRunning ? ` · PREDICTING ${nextPred} (p=${nextProb})` : ` · SIM PAUSED (${nextPred})`)
+              : (isAi && st.aiThinking ? ` · PLAYING ${nextPred}...` : ` · YOUR MOVE (RLCD predicts ${nextPred})`))
+          : "";
+        return `
+          <div class="ch-player-id">
+            <span class="${pipCls}" aria-hidden="true"></span>
+            <span>${esc(label)}${esc(badge)}</span>
+          </div>
+          <div class="ch-captured-tray">
+            ${caps.map(cp => renderPixelPieceSvg(cp, "ch-cap-mini")).join("")}
+            ${adv > 0 ? `<span class="ch-mat-adv">+${adv}</span>` : ""}
+          </div>
+        `;
+      };
+
+      topBarEl.innerHTML = renderPlayerBar(topSide);
+      botBarEl.innerHTML = renderPlayerBar(botSide);
+
+      if (out.over) {
+        statusTextEl.textContent = out.winner === "draw"
+          ? `Draw by ${out.reason} (${st.pos.fullmove} moves) · Online TD updated`
+          : `${out.reason}! ${out.winner === "w" ? "White" : "Black"} wins · Online TD updated`;
+      } else if (st.mode === "sim") {
+        statusTextEl.textContent = st.simRunning
+          ? `Live Simulation (${st.simGamesDone} rounds) · Next predicted: ${nextPred} (p=${nextProb})`
+          : `Simulation Paused · Forecast: ${nextPred} (p=${nextProb}) — Press Run Sim or click a piece`;
+      } else if (st.aiThinking) {
+        statusTextEl.textContent = `RLCD Swarm Cascade playing ${nextPred} at depth ${st.searchDepth}+Q...`;
+      } else if (out.reason === "Check") {
+        statusTextEl.textContent = `CHECK on ${st.pos.turn === "w" ? "White" : "Black"} — Predicted reply: ${nextPred}`;
+      } else {
+        statusTextEl.textContent = st.pos.turn === st.humanSide
+          ? `Your turn (${st.humanSide === "w" ? "White" : "Black"}) · Click a piece · Forecast: ${nextPred} (p=${nextProb})`
+          : `RLCD-10 Swarm evaluating...`;
+      }
+
+      engineMetaEl.textContent = `${st.searchDepth}-Ply+Q · τ=${st.threshold.toFixed(2)} · T=${rlcdModel.temp.toFixed(2)}`;
+      modeBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.chmode === st.mode ? "true" : "false"));
+      simToggleBtn.textContent = st.mode === "sim" && st.simRunning ? "Pause Sim" : "Run Sim";
+      simToggleBtn.setAttribute("aria-pressed", st.mode === "sim" && st.simRunning ? "true" : "false");
+      speedBtn.textContent = `Speed: ${st.simSpeedMs}ms`;
+      forecastBtn.textContent = st.showForecast ? "Arrow: On" : "Arrow: Off";
+      forecastBtn.setAttribute("aria-pressed", st.showForecast ? "true" : "false");
+      sideBtn.textContent = `Play as: ${st.humanSide === "w" ? "White" : "Black"}`;
+      undoBtn.disabled = st.aiThinking || st.undoStack.length === 0;
+      trainBtn.disabled = st.trainingActive;
+      resetWBtn.disabled = st.trainingActive;
+      tauValEl.textContent = st.threshold.toFixed(2);
+      depthBtns.forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.chdepth) === st.searchDepth ? "true" : "false"));
+    }
+
+    function renderOverlay() {
+      if (st.pendingPromo) {
+        overlayEl.hidden = false;
+        overlayEl.innerHTML = `
+          <div class="t-small" style="color:var(--sodium);font-weight:700;">CHOOSE PROMOTION PIECE</div>
+          <div class="ch-promo-row">
+            ${st.pendingPromo.options.map((opt, idx) => {
+              const char = st.humanSide === "w" ? opt.promo.toUpperCase() : opt.promo.toLowerCase();
+              const labelMap = { q: "Queen", r: "Rook", b: "Bishop", n: "Knight" };
+              return `<button type="button" class="ch-promo-btn" data-pidx="${idx}">
+                ${renderPixelPieceSvg(char, "ch-piece-svg")}
+                <span class="t-micro">${labelMap[opt.promo]}</span>
+              </button>`;
+            }).join("")}
+          </div>
+        `;
+        overlayEl.querySelectorAll("[data-pidx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const opt = st.pendingPromo.options[Number(btn.dataset.pidx)];
+            st.pendingPromo = null;
+            overlayEl.hidden = true;
+            if (opt) executeMove(opt, st.forecastDecision, false);
+          });
+        });
+        return;
+      }
+
+      const out = getGameOutcome(st.pos);
+      if (out.over) {
+        overlayEl.hidden = false;
+        const headline = out.winner === "draw"
+          ? `DRAW — ${out.reason.toUpperCase()}`
+          : st.mode === "sim"
+          ? `${out.winner === "w" ? "WHITE" : "BLACK"} SWARM WINS — MATE`
+          : out.winner === st.humanSide ? "VICTORY — CHECKMATE" : "RLCD SWARM WINS — CHECKMATE";
+        overlayEl.innerHTML = `
+          <div class="t-h2" style="color:var(--sodium);">${esc(headline)}</div>
+          <div class="t-small" style="color:var(--paper);max-width:340px;">
+            Completed in ${st.historyMoves.length} plies · Online pure RLCD TD+Brier updated (${rlcdModel.episodes} episodes · ECE ${rlcdModel.ece.toFixed(3)}).
+          </div>
+          <button type="button" class="ch-btn is-primary" id="ch-play-again">Play Again</button>
+        `;
+        document.getElementById("ch-play-again").addEventListener("click", () => resetGame(st.humanSide, st.mode === "sim" && st.simRunning));
+        return;
+      }
+
+      overlayEl.hidden = true;
+      overlayEl.innerHTML = "";
+    }
+
+    function renderArrowOverlay(flipped) {
+      if (!st.showForecast || !st.forecastDecision || !st.forecastDecision.best) {
+        arrowSvgEl.innerHTML = "";
+        return;
+      }
+      const m = st.forecastDecision.best.move;
+      const fr = m.from >> 3, fc = m.from & 7;
+      const tr = m.to >> 3, tc = m.to & 7;
+      const vfr = flipped ? 7 - fr : fr, vfc = flipped ? 7 - fc : fc;
+      const vtr = flipped ? 7 - tr : tr, vtc = flipped ? 7 - tc : tc;
+      const x1 = vfc * 100 + 50, y1 = vfr * 100 + 50;
+      const x2 = vtc * 100 + 50, y2 = vtr * 100 + 50;
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len, uy = dy / len;
+      const tx = x2 - ux * 20, ty = y2 - uy * 20;
+      const px = -uy * 16, py = ux * 16;
+      const headPts = `${x2 - ux * 6},${y2 - uy * 6} ${tx + px},${ty + py} ${tx - px},${ty - py}`;
+      arrowSvgEl.innerHTML = `
+        <line x1="${x1}" y1="${y1}" x2="${tx}" y2="${ty}" stroke="#22C98A" stroke-width="11" stroke-opacity="0.82" stroke-linecap="square" />
+        <polygon points="${headPts}" fill="#22C98A" fill-opacity="0.92" />
+        <rect x="${x1 - 9}" y="${y1 - 9}" width="18" height="18" fill="#0A0A0A" stroke="#22C98A" stroke-width="4" />
+      `;
+    }
+
+    function renderBoard() {
+      const flipped = st.mode === "play" && st.humanSide === "b";
+      const kingInChkSq = isInCheck(st.pos.board, st.pos.turn) ? findKing(st.pos.board, st.pos.turn) : -1;
+      const legalTargetMap = Object.create(null);
+      for (let i = 0; i < st.legalFromSelected.length; i++) {
+        legalTargetMap[st.legalFromSelected[i].to] = st.legalFromSelected[i];
+      }
+      const predMove = st.showForecast && st.forecastDecision && st.forecastDecision.best
+        ? st.forecastDecision.best.move
+        : null;
+
+      let html = "";
+      for (let vr = 0; vr < 8; vr++) {
+        for (let vc = 0; vc < 8; vc++) {
+          const r = flipped ? 7 - vr : vr;
+          const c = flipped ? 7 - vc : vc;
+          const sq = r * 8 + c;
+          const isLight = ((r + c) & 1) === 0;
+          const piece = st.pos.board[sq];
+          const cls = ["ch-sq", isLight ? "is-light" : "is-dark"];
+          if (st.lastMove && st.lastMove.from === sq) cls.push("is-last-from");
+          if (st.lastMove && st.lastMove.to === sq) cls.push("is-last-to");
+          if (predMove && predMove.from === sq) cls.push("is-pred-from");
+          if (predMove && predMove.to === sq) cls.push("is-pred-to");
+          if (st.selectedSq === sq) cls.push("is-selected");
+          if (sq === kingInChkSq) cls.push("is-check");
+
+          const showRank = vc === 0;
+          const showFile = vr === 7;
+          const legalOpt = legalTargetMap[sq];
+          const legalMark = legalOpt
+            ? (legalOpt.captured ? `<span class="ch-legal-cap" aria-hidden="true"></span>` : `<span class="ch-legal-dot" aria-hidden="true"></span>`)
+            : "";
+
+          html += `
+            <button type="button" class="${cls.join(" ")}" data-sq="${sq}" aria-label="${sqName(sq)}${piece ? " " + piece : ""}">
+              ${showRank ? `<span class="ch-coord-rank">${RANKS[r]}</span>` : ""}
+              ${showFile ? `<span class="ch-coord-file">${FILES[c]}</span>` : ""}
+              ${renderPixelPieceSvg(piece)}
+              ${legalMark}
+            </button>
+          `;
+        }
+      }
+      gridEl.innerHTML = html;
+      gridEl.querySelectorAll(".ch-sq").forEach(btn => {
+        btn.addEventListener("click", () => onSquareClick(Number(btn.dataset.sq)));
+      });
+      renderArrowOverlay(flipped);
+    }
+
+    function renderTelemetryPanel() {
+      const dec = st.forecastDecision || st.lastDecision || computeForecastForCurrentPos();
+
+      kpiStripEl.innerHTML = `
+        <div class="ch-kpi-cell">
+          <span class="ch-kpi-lbl t-micro">Episodes Trained</span>
+          <span class="ch-kpi-val">${rlcdModel.episodes}</span>
+        </div>
+        <div class="ch-kpi-cell">
+          <span class="ch-kpi-lbl t-micro">Brier Loss</span>
+          <span class="ch-kpi-val">${rlcdModel.brier.toFixed(3)}</span>
+        </div>
+        <div class="ch-kpi-cell">
+          <span class="ch-kpi-lbl t-micro">Calib ECE</span>
+          <span class="ch-kpi-val">${rlcdModel.ece.toFixed(3)}</span>
+        </div>
+        <div class="ch-kpi-cell">
+          <span class="ch-kpi-lbl t-micro">Self-Play W/D/L</span>
+          <span class="ch-kpi-val">${rlcdModel.wins}/${rlcdModel.draws}/${rlcdModel.losses}</span>
+        </div>
+      `;
+
+      if (dec) {
+        cascadeTagEl.textContent = `${dec.escalated ? "SYSTEM-2 CASCADE" : "SYSTEM-1 LOCK"} · ${dec.elapsedMs} ms`;
+        candsBoxEl.innerHTML = dec.topCandidates.map((c, idx) => {
+          const pct = (c.pFinal * 100).toFixed(1);
+          const evalStr = (c.finalLogit >= 0 ? "+" : "") + c.finalLogit.toFixed(2);
+          return `
+            <div class="ch-cand-row${idx === 0 ? " is-best" : ""}">
+              <span class="ch-cand-san">${esc(c.san)}</span>
+              <span class="ch-cand-bar-wrap"><span class="ch-cand-bar" style="width:${pct}%;display:block;"></span></span>
+              <span>p=${c.pFinal.toFixed(2)}</span>
+              <span style="text-align:right;color:var(--sodium);">${evalStr}</span>
+            </div>
+          `;
+        }).join("");
+
+        consensusLblEl.textContent = `${dec.agreeCount}/10 AGREE · ${dec.best.san}`;
+        agentsGridEl.innerHTML = dec.agentVerdicts.map(a => {
+          const badgeCls = a.status === "LOCKED" ? "is-lock" : a.status === "VETO" ? "is-sys2" : a.status === "SYSTEM-2" ? "is-sys2" : "is-eval";
+          const isSel = st.selectedAgentId === a.id;
+          return `
+            <button type="button" class="ch-agent-btn" data-chagent="${esc(a.id)}" aria-pressed="${isSel ? "true" : "false"}">
+              <span class="ps-agent-head">
+                <span class="ps-agent-name">
+                  <span class="ps-agent-dot" style="background:${esc(a.color)};"></span>
+                  ${esc(a.name)}
+                </span>
+                <span class="ps-agent-state ${badgeCls}">${esc(a.voteSan)} ${a.p.toFixed(2)}</span>
+              </span>
+              <span class="ps-agent-meta t-micro">
+                <span>${esc(a.family)}</span>
+                <span>${esc(a.note)}</span>
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        agentsGridEl.querySelectorAll(".ch-agent-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.chagent;
+            st.selectedAgentId = st.selectedAgentId === id ? null : id;
+            state.chessRlcd.selectedAgentId = st.selectedAgentId;
+            renderTelemetryPanel();
+          });
+        });
+
+        const focused = st.selectedAgentId ? dec.agentVerdicts.find(a => a.id === st.selectedAgentId) : null;
+        tracePreEl.textContent = JSON.stringify(
+          focused
+            ? {
+                agent: focused.name,
+                family: focused.family,
+                predictedMove: focused.voteSan,
+                calibrated_p: Number(focused.p.toFixed(3)),
+                gateStatus: focused.status,
+                rationale: focused.note,
+                tempT: rlcdModel.temp
+              }
+            : {
+                engine: "Pure RLCD 10-Swarm (0 Neural Nets)",
+                turnToMove: st.pos.turn === "w" ? "White" : "Black",
+                predictedNextMove: dec.best.san,
+                calibrated_p: Number(dec.best.pFinal.toFixed(3)),
+                consensus: `${dec.agreeCount}/10`,
+                cascadeMode: dec.escalated ? "System-2 Alpha-Beta + Q" : "System-1 Single-Pass",
+                nodesSearched: dec.nodes,
+                decisionLatencyMs: dec.elapsedMs
+              },
+          null,
+          2
+        );
+      }
+
+      trainStatusEl.textContent = st.trainingActive
+        ? st.trainProgress
+        : `T=${rlcdModel.temp.toFixed(2)} · 12 linear RLCD weights`;
+
+      weightBarsEl.innerHTML = CH_WEIGHT_KEYS.map(k => {
+        const val = rlcdModel.weights[k];
+        const b = CH_WEIGHT_BOUNDS[k];
+        const pct = chClamp(((val - b[0]) / (b[1] - b[0])) * 100, 4, 100).toFixed(0);
+        return `
+          <div class="ch-w-item">
+            <div style="display:flex;justify-content:space-between;gap:4px;">
+              <span>${esc(CH_WEIGHT_LABELS[k])}</span>
+              <span style="color:var(--sodium);">${val.toFixed(2)}</span>
+            </div>
+            <div class="ch-w-track"><div class="ch-w-fill" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      if (st.historyMoves.length === 0) {
+        movelogEl.textContent = "1. — waiting for opening move —";
+      } else {
+        const lines = [];
+        for (let i = 0; i < st.historyMoves.length; i += 2) {
+          const num = Math.floor(i / 2) + 1;
+          const wMove = st.historyMoves[i] ? st.historyMoves[i].san : "";
+          const bMove = st.historyMoves[i + 1] ? st.historyMoves[i + 1].san : "";
+          lines.push(`${num}. ${wMove.padEnd(7, " ")} ${bMove}`);
+        }
+        movelogEl.textContent = lines.join("\n");
+        movelogEl.scrollTop = movelogEl.scrollHeight;
+      }
+    }
+
+    function renderChessUI() {
+      renderBarsAndStatus();
+      renderBoard();
+      renderOverlay();
+      renderTelemetryPanel();
+    }
+
+    function resetGame(nextHumanSide, keepSimRunning) {
+      clearTimers();
+      st.pos = createInitialPosition();
+      st.undoStack = [];
+      st.historyMoves = [];
+      st.simTraj = [];
+      st.selectedSq = -1;
+      st.legalFromSelected = [];
+      st.pendingPromo = null;
+      st.lastMove = null;
+      st.aiThinking = false;
+      st.lastDecision = null;
+      st.forecastDecision = null;
+      if (!keepSimRunning) st.simRunning = false;
+      if (nextHumanSide) {
+        st.humanSide = nextHumanSide;
+        state.chessRlcd.humanSide = nextHumanSide;
+      }
+      computeForecastForCurrentPos();
+      renderChessUI();
+      if (st.mode === "sim" && st.simRunning) {
+        scheduleSimStep();
+      } else if (st.mode === "play" && st.pos.turn !== st.humanSide) {
+        scheduleAiTurn();
+      }
+    }
+
+    // Wire toolbar handlers
+    modeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextMode = btn.dataset.chmode === "sim" ? "sim" : "play";
+        clearTimers();
+        st.aiThinking = false;
+        st.mode = nextMode;
+        if (nextMode === "sim") {
+          st.simRunning = true;
+          computeForecastForCurrentPos();
+          renderChessUI();
+          scheduleSimStep();
+        } else {
+          st.simRunning = false;
+          computeForecastForCurrentPos();
+          renderChessUI();
+          if (st.pos.turn !== st.humanSide) scheduleAiTurn();
+        }
+      });
+    });
+
+    simToggleBtn.addEventListener("click", () => {
+      if (st.mode === "sim" && st.simRunning) {
+        clearTimers();
+        st.simRunning = false;
+        renderChessUI();
+      } else {
+        clearTimers();
+        st.aiThinking = false;
+        st.mode = "sim";
+        st.simRunning = true;
+        const out = getGameOutcome(st.pos);
+        if (out.over) {
+          resetGame(st.humanSide, true);
+        } else {
+          computeForecastForCurrentPos();
+          renderChessUI();
+          scheduleSimStep();
+        }
+      }
+    });
+
+    stepBtn.addEventListener("click", () => {
+      if (st.aiThinking || st.pendingPromo) return;
+      const out = getGameOutcome(st.pos);
+      if (out.over) return;
+      clearTimers();
+      st.simRunning = false;
+      const dec = st.forecastDecision || runSwarmDecision(st.pos, st.threshold, st.searchDepth);
+      if (dec && dec.best) {
+        executeMove(dec.best.move, dec, true);
+      }
+    });
+
+    speedBtn.addEventListener("click", () => {
+      st.simSpeedMs = st.simSpeedMs === 420 ? 180 : st.simSpeedMs === 180 ? 850 : 420;
+      renderBarsAndStatus();
+    });
+
+    forecastBtn.addEventListener("click", () => {
+      st.showForecast = !st.showForecast;
+      if (st.showForecast && !st.forecastDecision) computeForecastForCurrentPos();
+      renderChessUI();
+    });
+
+    newBtn.addEventListener("click", () => resetGame(st.humanSide, st.mode === "sim" && st.simRunning));
+
+    sideBtn.addEventListener("click", () => {
+      st.mode = "play";
+      resetGame(st.humanSide === "w" ? "b" : "w", false);
+    });
+
+    undoBtn.addEventListener("click", () => {
+      if (st.aiThinking || st.undoStack.length === 0) return;
+      clearTimers();
+      st.simRunning = false;
+      while (st.undoStack.length > 0) {
+        const snap = st.undoStack.pop();
+        st.historyMoves.pop();
+        st.pos = snap.pos;
+        st.lastMove = snap.lastMove;
+        st.lastDecision = snap.lastDecision;
+        if (st.mode === "sim" || st.pos.turn === st.humanSide) break;
+      }
+      st.selectedSq = -1;
+      st.legalFromSelected = [];
+      st.pendingPromo = null;
+      computeForecastForCurrentPos();
+      renderChessUI();
+    });
+
+    soundBtn.addEventListener("click", () => {
+      st.audioOn = !st.audioOn;
+      soundBtn.textContent = st.audioOn ? "SFX: On" : "SFX: Off";
+      soundBtn.setAttribute("aria-pressed", st.audioOn ? "true" : "false");
+      if (st.audioOn) playClickTone("move");
+    });
+
+    trainBtn.addEventListener("click", () => {
+      if (st.trainingActive) return;
+      const total = 15;
+      let done = 0;
+      st.trainingActive = true;
+      st.trainProgress = `Training 0/${total} episodes...`;
+      renderBarsAndStatus();
+      renderTelemetryPanel();
+
+      function runNext() {
+        if (!st.trainingActive) return;
+        trainOneSelfPlayEpisode();
+        done++;
+        st.trainProgress = `Training ${done}/${total} (Brier ${rlcdModel.brier.toFixed(3)})`;
+        if (done < total) {
+          renderTelemetryPanel();
+          trainTimer = window.setTimeout(runNext, 16);
+        } else {
+          st.trainingActive = false;
+          st.trainProgress = "";
+          saveChessRlcdModel();
+          computeForecastForCurrentPos();
+          renderChessUI();
+        }
+      }
+      trainTimer = window.setTimeout(runNext, 16);
+    });
+
+    resetWBtn.addEventListener("click", () => {
+      if (st.trainingActive) return;
+      rlcdModel = {
+        weights: Object.assign({}, CH_BASE_MODEL.weights),
+        temp: CH_BASE_MODEL.temp,
+        episodes: CH_BASE_MODEL.episodes,
+        brier: CH_BASE_MODEL.brier,
+        ece: CH_BASE_MODEL.ece,
+        wins: CH_BASE_MODEL.wins,
+        draws: CH_BASE_MODEL.draws,
+        losses: CH_BASE_MODEL.losses
+      };
+      saveChessRlcdModel();
+      computeForecastForCurrentPos();
+      renderChessUI();
+    });
+
+    depthBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        st.searchDepth = Number(btn.dataset.chdepth) === 3 ? 3 : 2;
+        state.chessRlcd.searchDepth = st.searchDepth;
+        computeForecastForCurrentPos();
+        renderChessUI();
+      });
+    });
+
+    tauInput.addEventListener("input", () => {
+      st.threshold = chClamp(parseFloat(tauInput.value) || 0.90, 0.75, 0.98);
+      state.chessRlcd.threshold = st.threshold;
+      computeForecastForCurrentPos();
+      renderChessUI();
+    });
+
+    state.routeCleanup.push(() => {
+      clearTimers();
+      if (trainTimer) { window.clearTimeout(trainTimer); trainTimer = 0; }
+      st.trainingActive = false;
+      st.simRunning = false;
+    });
+
+    computeForecastForCurrentPos();
+    renderChessUI();
+    if (st.mode === "play" && st.pos.turn !== st.humanSide) scheduleAiTurn();
+  }
+
   // L7 Poster Wall (Ref C)
   function initPosterWall() {
     const wall = document.getElementById("poster-wall");
@@ -9884,7 +12628,7 @@ const APP = (() => {
     document.addEventListener("keydown", onKeyUndo);
 
     nameInput.addEventListener("input", () => {
-      state.badge.name = nameInput.value.slice(0, 18);
+      state.badge.name = nameInput.value.replace(/[\x00-\x1F\x7F]/g, "").slice(0, 18);
       storageSet("decidetheperfect.badge", state.badge);
       drawPreview();
     });
@@ -9955,6 +12699,9 @@ const APP = (() => {
     if (clean === "protein-swarm" || clean === "/protein-swarm") {
       return { view: "home", scrollTo: "protein-swarm", key: "home:protein-swarm" };
     }
+    if (clean === "chess" || clean === "/chess" || clean === "rlcd-chess" || clean === "/rlcd-chess") {
+      return { view: "home", scrollTo: "rlcd-chess", key: "home:chess" };
+    }
     const parts = clean.split("/").filter(Boolean);
     if ((parts[0] === "pipeline" || parts[0] === "schedule") && parts.length === 1) return { view: "pipeline", key: "pipeline" };
     if ((parts[0] === "models" || parts[0] === "speakers") && parts.length === 1) return { view: "models", key: "models" };
@@ -9970,6 +12717,8 @@ const APP = (() => {
   function updateActiveNav(route) {
     const mapHref = route.scrollTo === "protein-swarm"
       ? "#/protein-swarm"
+      : route.scrollTo === "rlcd-chess"
+      ? "#/chess"
       : ({
           pipeline: "#/pipeline",
           models: "#/models",

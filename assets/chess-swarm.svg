@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1200 440" width="1200" height="440" shape-rendering="crispEdges">
+  <rect x="0" y="0" width="1200" height="440" fill="#0A0A0A"/>
+  <rect x="16" y="16" width="1168" height="408" fill="none" stroke="#F3ACF0" stroke-width="2"/>
+  <text x="36" y="48" font-family="monospace" font-size="13" font-weight="700" fill="#F3ACF0">(PURE RLCD CHESS ARENA · ZERO NEURAL NETS · 10 SWARM AGENTS + LIVE SIMULATION)</text>
+  <rect x="36" y="68" width="260" height="292" fill="#101010" stroke="#F3ACF0" stroke-width="2"/>
+  <rect x="36" y="68" width="260" height="32" fill="#F3ACF0"/>
+  <text x="48" y="89" font-family="monospace" font-size="12" font-weight="700" fill="#0A0A0A">01 · CHESS BOARD + FORECAST</text>
+  <rect x="54" y="114" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="82" y="114" width="28" height="28" fill="#26222E"/>
+  <rect x="110" y="114" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="138" y="114" width="28" height="28" fill="#26222E"/>
+  <rect x="166" y="114" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="194" y="114" width="28" height="28" fill="#26222E"/>
+  <rect x="222" y="114" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="250" y="114" width="28" height="28" fill="#26222E"/>
+  <rect x="54" y="142" width="28" height="28" fill="#26222E"/>
+  <rect x="82" y="142" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="110" y="142" width="28" height="28" fill="#26222E"/>
+  <rect x="138" y="142" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="166" y="142" width="28" height="28" fill="#26222E"/>
+  <rect x="194" y="142" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="222" y="142" width="28" height="28" fill="#26222E"/>
+  <rect x="250" y="142" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="54" y="170" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="82" y="170" width="28" height="28" fill="#26222E"/>
+  <rect x="110" y="170" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="138" y="170" width="28" height="28" fill="#26222E"/>
+  <rect x="166" y="170" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="194" y="170" width="28" height="28" fill="#26222E"/>
+  <rect x="222" y="170" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="250" y="170" width="28" height="28" fill="#26222E"/>
+  <rect x="54" y="198" width="28" height="28" fill="#26222E"/>
+  <rect x="82" y="198" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="110" y="198" width="28" height="28" fill="#26222E"/>
+  <rect x="138" y="198" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="166" y="198" width="28" height="28" fill="#26222E"/>
+  <rect x="194" y="198" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="222" y="198" width="28" height="28" fill="#26222E"/>
+  <rect x="250" y="198" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="54" y="226" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="82" y="226" width="28" height="28" fill="#26222E"/>
+  <rect x="110" y="226" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="138" y="226" width="28" height="28" fill="#26222E"/>
+  <rect x="166" y="226" width="28" height="28" fill="#E7DB6F"/>
+  <rect x="194" y="226" width="28" height="28" fill="#26222E"/>
+  <rect x="222" y="226" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="250" y="226" width="28" height="28" fill="#26222E"/>
+  <rect x="54" y="254" width="28" height="28" fill="#26222E"/>
+  <rect x="82" y="254" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="110" y="254" width="28" height="28" fill="#26222E"/>
+  <rect x="138" y="254" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="166" y="254" width="28" height="28" fill="#26222E"/>
+  <rect x="194" y="254" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="222" y="254" width="28" height="28" fill="#26222E"/>
+  <rect x="250" y="254" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="54" y="282" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="82" y="282" width="28" height="28" fill="#26222E"/>
+  <rect x="110" y="282" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="138" y="282" width="28" height="28" fill="#26222E"/>
+  <rect x="166" y="282" width="28" height="28" fill="#2370E8"/>
+  <rect x="194" y="282" width="28" height="28" fill="#26222E"/>
+  <rect x="222" y="282" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="250" y="282" width="28" height="28" fill="#26222E"/>
+  <rect x="54" y="310" width="28" height="28" fill="#26222E"/>
+  <rect x="82" y="310" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="110" y="310" width="28" height="28" fill="#26222E"/>
+  <rect x="138" y="310" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="166" y="310" width="28" height="28" fill="#26222E"/>
+  <rect x="194" y="310" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="222" y="310" width="28" height="28" fill="#26222E"/>
+  <rect x="250" y="310" width="28" height="28" fill="#F4EDF4"/>
+  <rect x="166" y="282" width="28" height="28" fill="none" stroke="#22C98A" stroke-width="2"/>
+  <rect x="166" y="226" width="28" height="28" fill="none" stroke="#22C98A" stroke-width="2"/>
+  <line x1="180" y1="296" x2="180" y2="248" stroke="#22C98A" stroke-width="5"/>
+  <polygon points="180,240 173,252 187,252" fill="#22C98A"/>
+  <text x="54" y="350" font-family="monospace" font-size="11" fill="#22C98A">Forecast: e4 (p=0.32) · Click or Run Sim</text>
+  <rect x="316" y="68" width="400" height="292" fill="#101010" stroke="#F3ACF0" stroke-width="2"/>
+  <rect x="316" y="68" width="400" height="32" fill="#2370E8"/>
+  <text x="328" y="89" font-family="monospace" font-size="12" font-weight="700" fill="#FFFFFF">02 · 12 CHESS INSTINCTS -> CASCADE</text>
+  <text x="334" y="130" font-family="monospace" font-size="11" fill="#FFFFFF">Material (mat)</text>
+  <rect x="478" y="120" width="180" height="12" fill="#1F1F26"/>
+  <rect x="478" y="120" width="162" height="12" fill="#22C98A"/>
+  <text x="668" y="130" font-family="monospace" font-size="11" fill="#F3ACF0">1.08</text>
+  <text x="334" y="158" font-family="monospace" font-size="11" fill="#FFFFFF">Exchange SEE (see)</text>
+  <rect x="478" y="148" width="180" height="12" fill="#1F1F26"/>
+  <rect x="478" y="148" width="96" height="12" fill="#2370E8"/>
+  <text x="668" y="158" font-family="monospace" font-size="11" fill="#F3ACF0">0.64</text>
+  <text x="334" y="186" font-family="monospace" font-size="11" fill="#FFFFFF">Refutation Guard</text>
+  <rect x="478" y="176" width="180" height="12" fill="#1F1F26"/>
+  <rect x="478" y="176" width="84" height="12" fill="#F3ACF0"/>
+  <text x="668" y="186" font-family="monospace" font-size="11" fill="#F3ACF0">0.56</text>
+  <text x="334" y="214" font-family="monospace" font-size="11" fill="#FFFFFF">Checks &amp; Forks</text>
+  <rect x="478" y="204" width="180" height="12" fill="#1F1F26"/>
+  <rect x="478" y="204" width="72" height="12" fill="#F1E58A"/>
+  <text x="668" y="214" font-family="monospace" font-size="11" fill="#F3ACF0">0.48</text>
+  <text x="334" y="242" font-family="monospace" font-size="11" fill="#FFFFFF">King Safety</text>
+  <rect x="478" y="232" width="180" height="12" fill="#1F1F26"/>
+  <rect x="478" y="232" width="66" height="12" fill="#22C98A"/>
+  <text x="668" y="242" font-family="monospace" font-size="11" fill="#F3ACF0">0.44</text>
+  <text x="334" y="270" font-family="monospace" font-size="11" fill="#FFFFFF">Center Grip</text>
+  <rect x="478" y="260" width="180" height="12" fill="#1F1F26"/>
+  <rect x="478" y="260" width="54" height="12" fill="#2370E8"/>
+  <text x="668" y="270" font-family="monospace" font-size="11" fill="#F3ACF0">0.36</text>
+  <rect x="334" y="294" width="364" height="52" fill="#16161C" stroke="#F3ACF0" stroke-width="1"/>
+  <text x="344" y="314" font-family="monospace" font-size="11" font-weight="700" fill="#22C98A">IF p_max &lt; tau -> SYSTEM-2 CASCADE</text>
+  <text x="344" y="334" font-family="monospace" font-size="11" fill="#FFFFFF">Alpha-Beta (2/3-Ply) + Quiescence Capture Check</text>
+  <rect x="736" y="68" width="428" height="292" fill="#101010" stroke="#F3ACF0" stroke-width="2"/>
+  <rect x="736" y="68" width="428" height="32" fill="#22C98A"/>
+  <text x="748" y="89" font-family="monospace" font-size="12" font-weight="700" fill="#0A0A0A">03 · 10 SWARM VOTES + TD/BRIER TRAINER</text>
+  <rect x="752" y="114" width="192" height="26" fill="#16161C" stroke="#D873B3" stroke-width="1"/>
+  <rect x="758" y="122" width="8" height="8" fill="#D873B3"/>
+  <text x="772" y="131" font-family="monospace" font-size="10" fill="#FFFFFF">RLCD-Jev-7B</text>
+  <rect x="956" y="114" width="192" height="26" fill="#16161C" stroke="#2BA676" stroke-width="1"/>
+  <rect x="962" y="122" width="8" height="8" fill="#2BA676"/>
+  <text x="976" y="131" font-family="monospace" font-size="10" fill="#FFFFFF">RLCD-Score-Pro</text>
+  <rect x="752" y="148" width="192" height="26" fill="#16161C" stroke="#2BA676" stroke-width="1"/>
+  <rect x="758" y="156" width="8" height="8" fill="#2BA676"/>
+  <text x="772" y="165" font-family="monospace" font-size="10" fill="#FFFFFF">RLCD-Rank-Pair</text>
+  <rect x="956" y="148" width="192" height="26" fill="#16161C" stroke="#D873B3" stroke-width="1"/>
+  <rect x="962" y="156" width="8" height="8" fill="#D873B3"/>
+  <text x="976" y="165" font-family="monospace" font-size="10" fill="#FFFFFF">RLCD-Choice-Mini</text>
+  <rect x="752" y="182" width="192" height="26" fill="#16161C" stroke="#2370E8" stroke-width="1"/>
+  <rect x="758" y="190" width="8" height="8" fill="#2370E8"/>
+  <text x="772" y="199" font-family="monospace" font-size="10" fill="#FFFFFF">RLCD-Edge-500M</text>
+  <rect x="956" y="182" width="192" height="26" fill="#16161C" stroke="#A98BF7" stroke-width="1"/>
+  <rect x="962" y="190" width="8" height="8" fill="#A98BF7"/>
+  <text x="976" y="199" font-family="monospace" font-size="10" fill="#FFFFFF">RLCD-Noul-Gate</text>
+  <rect x="752" y="216" width="192" height="26" fill="#16161C" stroke="#2BA676" stroke-width="1"/>
+  <rect x="758" y="224" width="8" height="8" fill="#2BA676"/>
+  <text x="772" y="233" font-family="monospace" font-size="10" fill="#FFFFFF">RLCD-TypeSafe-TS</text>
+  <rect x="956" y="216" width="192" height="26" fill="#16161C" stroke="#2370E8" stroke-width="1"/>
+  <rect x="962" y="224" width="8" height="8" fill="#2370E8"/>
+  <text x="976" y="233" font-family="monospace" font-size="10" fill="#FFFFFF">RLCD-Cascade</text>
+  <rect x="752" y="250" width="192" height="26" fill="#16161C" stroke="#A98BF7" stroke-width="1"/>
+  <rect x="758" y="258" width="8" height="8" fill="#A98BF7"/>
+  <text x="772" y="267" font-family="monospace" font-size="10" fill="#FFFFFF">RLCD-Guard-v2</text>
+  <rect x="956" y="250" width="192" height="26" fill="#16161C" stroke="#D873B3" stroke-width="1"/>
+  <rect x="962" y="258" width="8" height="8" fill="#D873B3"/>
+  <text x="976" y="267" font-family="monospace" font-size="10" fill="#FFFFFF">RLCD-Vision-4B</text>
+  <rect x="752" y="294" width="396" height="52" fill="#16161C" stroke="#22C98A" stroke-width="1"/>
+  <text x="762" y="314" font-family="monospace" font-size="11" font-weight="700" fill="#F3ACF0">NO NEURAL NETS: TD(0) + BRIER CALIBRATION</text>
+  <text x="762" y="334" font-family="monospace" font-size="11" fill="#FFFFFF">Updates W_k weights + Temp T live from outcomes</text>
+  <rect x="36" y="374" width="1128" height="34" fill="#141414" stroke="#F3ACF0" stroke-width="1"/>
+  <text x="52" y="395" font-family="monospace" font-size="12" fill="#FFFFFF">Modes: Play vs RLCD (Click Moves)  |  Live Simulation (Auto Next-Move Loop)  |  Train 15 RLCD (In-Browser TD+Brier)</text>
+</svg>
